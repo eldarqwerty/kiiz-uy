@@ -1,0 +1,73 @@
+# Киіз үй
+
+A Kazakh yurt, taken apart and put back together as you scroll: **[eldarqwerty.github.io/kiiz-uy](https://eldarqwerty.github.io/kiiz-uy/)**
+
+[На русском](README.ru.md)
+
+![The yurt folds into a stack of parts, then the lattice opens, the ring goes up, the poles and the felt follow, and night falls](docs/preview.webp)
+
+A yurt is usually shown as a symbol. This site shows it as a mechanism: a house without nails that a family could put up in an hour or two. One scroll through the page is one day on the steppe, from 06:00 to 22:00.
+
+## What to try
+
+- **Pull the lattice.** The slider opens and closes the wall. The numbers under it come from the same formula that moves the model.
+- **Move the sun.** Inside the yurt, light falls through the roof ring and travels across the wall, the way people used to tell the time.
+- **Play the dombyra.** It leans against the wall. Click the strings or press the button.
+- **Scroll back up.** Everything comes apart in reverse order.
+
+| | |
+|---|---|
+| ![The lattice wall and the door](docs/lattice.jpg) | ![Sixty roof poles rising around the ring](docs/poles.jpg) |
+| ![Sunlight falling through the roof ring onto the carpet](docs/inside.jpg) | ![The yurt at night, lit by a fire](docs/night.jpg) |
+
+## How it works
+
+**The wall is a real scissor mechanism.** Slats never stretch. The distance between two joints, `SLAT`, is fixed, so when a cell gets wider it has to get lower:
+
+```js
+const w = lerp(FOLD, cellW, open);        // half-width of a cell
+const h = Math.sqrt(SLAT * SLAT - w * w); // half-height follows from it
+```
+
+The wall bends from a flat bundle into a circle at the same time. It is made of 864 slat segments drawn in a single call.
+
+**The scene depends only on scroll position.** Camera, sun, felt and poles are all functions of one number, so scrolling backwards needs no extra code and never gets out of step.
+
+**The sun is where it should be.** Its height and direction are calculated for 48.6° N, the latitude of Ulytau, on a summer day. The patch of light inside is not painted: it is the actual shadow of the roof ring.
+
+**Everything is generated in code.** There are no 3D files, photos or sound recordings here. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
+
+**It lowers its own resolution when a device is slow.** On the one laptop where it was measured, it held 60 fps at 3360 × 1744.
+
+## Run it
+
+The whole site is one file with no build step. You need an internet connection, because the libraries and the font load from a CDN.
+
+```bash
+git clone https://github.com/eldarqwerty/kiiz-uy.git
+cd kiiz-uy
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+Built with [Three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](https://lenis.darkroom.engineering) and the [Commissioner](https://fonts.google.com/specimen/Commissioner) typeface, which has all the Kazakh letters.
+
+## What is simplified
+
+- The dimensions describe a typical six-section yurt. They were not measured from a specific one.
+- Real lattice sections have shorter slats at the edges and leather knots at the joints.
+- The felt is unrolled by a shader. Ropes and ties are not modelled.
+
+## Sources
+
+- [UNESCO: traditional knowledge and skills in making yurts](https://ich.unesco.org/en/RL/traditional-knowledge-and-skills-in-making-kyrgyz-kazakh-and-karakalpak-yurts-turkic-nomadic-dwellings-02284)
+- [Kapital.kz: how a Kazakh yurt is assembled](https://kapital.kz/gosudarstvo/31336/master-klass-po-sboru-kazakhskoy-yurty.html) (in Russian)
+- [About Kazakhstan: structure and assembly time](https://about-kazakhstan.com/kazakh-yurt/)
+- [Orexca: the south-facing door and telling time by the sun](https://www.orexca.com/rus/kazakhstan/culture/dwellings.htm) (in Russian)
+
+## Author
+
+Eldar Kenzhebayev: [GitHub](https://github.com/eldarqwerty), [Telegram](https://t.me/diedfromsymphony)
+
+The code was written with Claude, an AI assistant by Anthropic.
