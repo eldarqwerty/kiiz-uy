@@ -47,15 +47,19 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **The wolf skin is made of layers.** Sixteen copies of one sheet, each keeping fewer hairs than the one below.
 
-**Everything is generated in code.** There are no 3D files, photos or sound recordings here. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
+**The horses are one Blender model.** The body is sculpted by formula, then Blender reduces it from 438,000 triangles to 11,000 and keeps the fine relief in a normal map. The file is 650 KB. A shader walks the legs, bends the neck to the grass and swings the tail, so the whole herd shares one mesh. The scripts are in [`models/src`](models/src).
 
-**It lowers its own resolution when a device is slow.** The version before the herd, the mountains and the tea held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws about twice as many triangles and has not been measured on a real phone yet.
+**The steppe shares one map of colour.** The ground, every blade of grass and the cloud shadows read the same noise, so patches of green and dry grass match up. The path, the hearth and the ground under the swing are worn bare.
+
+**The rest is generated in code.** Apart from the horse there are no 3D files, and there are no photos or sound recordings. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
+
+**It lowers its own resolution when a device is slow.** An early version, before the herd, the mountains and the tea, held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws about twice as many triangles and has not been measured on a real phone yet.
 
 **It still reads without 3D.** If WebGL or the CDN is unavailable, the page shows the full text without the scene.
 
 ## Run it
 
-The whole site is one file with no build step. You need an internet connection, because the libraries and the font load from a CDN.
+The site is `index.html` plus the horse model, with no build step. You need an internet connection, because the libraries and the font load from a CDN.
 
 ```bash
 git clone https://github.com/eldarqwerty/kiiz-uy.git
