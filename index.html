@@ -4,8 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Киіз үй</title>
-<meta name="claude:search" content="An interactive 3D scroll story about the Kazakh yurt as a folding mechanism. Scrolling takes a yurt apart and rebuilds it piece by piece on the steppe while one day passes from dawn to starry night; sliders stretch the lattice wall and move the sun inside. Deep blue sky, red wood, white felt. Russian and English.">
+<meta name="claude:search" content="An interactive 3D scroll story about the Kazakh yurt as a folding mechanism. Scrolling takes a yurt apart and rebuilds it piece by piece on the steppe while one day passes from dawn to starry night; sliders stretch the lattice wall and move the sun inside; tea is poured, a cradle rocks, an altybaqan swing swings. Deep blue sky, red wood, white felt. Kazakh, Russian and English.">
 <meta name="description" content="Дом, который складывается: юрта собирается из деталей, пока над степью проходит один день.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Киіз үй">
+<meta property="og:description" content="Дом, который складывается: юрта собирается из деталей, пока над степью проходит один день.">
+<meta property="og:url" content="https://eldarqwerty.github.io/kiiz-uy/">
+<meta property="og:image" content="https://eldarqwerty.github.io/kiiz-uy/docs/cover.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="kk_KZ"><meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23124E9C'/%3E%3Cg fill='none' stroke='%23F6F2E8' stroke-width='2.4'%3E%3Ccircle cx='16' cy='16' r='11'/%3E%3Cpath d='M12 6v20M16 5v22M20 6v20M6 12h20M5 16h22M6 20h20' stroke-width='1.3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/commissioner@5.2.7/full.css">
 <style>
@@ -39,8 +47,16 @@ header nav{display:flex;gap:26px;margin-left:auto}
 header nav a{background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/0 1.5px no-repeat;transition:background-size .22s}
 header nav a[aria-current]{background-size:100% 1.5px}
 @media(hover:hover){header nav a:hover{background-size:100% 1.5px}}
-#lang{font:inherit;color:inherit;background:none;border:1.5px solid #ffffff80;border-radius:3px;min-height:44px;padding:0 14px;cursor:pointer}
+#lang{display:flex;border:1.5px solid #ffffff80;border-radius:3px}
+#lang button{font:inherit;color:inherit;background:none;border:0;min-height:44px;min-width:46px;padding:0 10px;cursor:pointer}
+#lang button[aria-pressed=true]{background:#fff;color:#12305f;text-shadow:none}
+#no3d{display:none}
+.no3d #no3d{display:block;margin:0;padding:92px var(--pad) 0;font-weight:600}
+.no3d #word{position:static;font-size:min(20vw,30vh);line-height:1.15;padding-top:72px}.no3d #sky{background:linear-gradient(var(--top),#12305f)}.no3d #no3d{padding-top:24px}.no3d #lang{margin-left:auto}.no3d #top .pin{padding-top:20px}
+.no3d section{height:auto!important}.no3d .pin{position:static;height:auto;padding-top:32px;padding-bottom:32px}.no3d .txt{margin:0;max-width:none}
+.no3d .btn,.no3d .ctl,.no3d header nav,.no3d #dial,.no3d #stage{display:none}
 .mark{font-weight:800;font-size:19px;font-variation-settings:'FLAR' 100,'VOLM' 100}
+@media(max-width:1000px){header{gap:18px}header nav{gap:18px}}
 @media(max-width:820px){header nav{display:none}#lang{margin-left:auto}}
 </style>
 <a class="vh" href="#kerege" data-i="skip">К содержанию</a>
@@ -48,9 +64,9 @@ header nav a[aria-current]{background-size:100% 1.5px}
 <header>
   <a class="mark" href="#top">Киіз үй</a>
   <nav aria-label="Разделы">
-    <a href="#kerege">Кереге</a><a href="#shanyraq">Шаңырақ</a><a href="#uyq">Уық</a><a href="#kiiz" data-i="n5">Войлок</a><a href="#inside" data-i="n6">Внутри</a>
+    <a href="#kerege">Кереге</a><a href="#shanyraq">Шаңырақ</a><a href="#uyq">Уық</a><a href="#kiiz" data-i="n5">Войлок</a><a href="#inside" data-i="n6">Внутри</a><a href="#tea" data-i="n7">Чай</a><a href="#alty">Алтыбақан</a>
   </nav>
-  <button id="lang" aria-label="Switch to English">EN</button>
+  <div id="lang" role="group" aria-label="Тіл / Язык / Language"><button data-l="kk" lang="kk" aria-label="Қазақша">ҚАЗ</button><button data-l="ru" lang="ru" aria-label="Русский">РУС</button><button data-l="en" lang="en" aria-label="English">ENG</button></div>
 </header>
 
 <style>
@@ -74,6 +90,7 @@ section{position:relative}
 }
 </style>
 <div id="word" aria-hidden="true"></div>
+<p id="no3d" data-i="no3d">Трёхмерная сцена не загрузилась: нет связи с CDN или браузер не поддерживает WebGL. Ниже рассказ без неё.</p>
 <main>
 <section id="top" style="height:170vh"><div class="pin">
   <h1 class="vh">Киіз үй</h1>
@@ -131,6 +148,20 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   <button class="btn" id="play" data-i="play">Сыграть на домбре</button>
 </div></div></section>
 
+<section id="tea" style="height:260vh"><div class="pin right"><div class="txt">
+  <h2 data-i="h8">Гостя сначала поят чаем</h2>
+  <p data-i="p8">Самовар кипит, на дастархане баурсаки, құрт и мёд. Пиалу наливают не до краёв: чай не успевает остыть, а хозяйка чаще подливает и дольше разговаривает с гостем.</p>
+  <p data-i="p8b">Позади седло и волчья шкура, у другой стены бесік, колыбель. Его можно качнуть.</p>
+  <button class="btn" id="pour" data-i="pour">Налить чай</button>
+</div></div></section>
+
+<section id="alty" style="height:250vh"><div class="pin"><div class="txt">
+  <h2 data-i="h9">Вечером все идут к алтыбақану</h2>
+  <p data-i="p9">Алты бақан значит «шесть жердей». Их связывают по три, кладут перекладину и вешают качели. Здесь собиралась молодёжь, качалась и пела до ночи.</p>
+  <button class="btn" id="push" data-i="push">Качнуть</button>
+  <p class="note" id="period"></p>
+</div></div></section>
+
 <style>
 #night .txt{max-width:min(560px,46vw)}
 footer{width:100%;margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;pointer-events:auto;text-shadow:0 1px 10px #000}
@@ -172,17 +203,68 @@ h4:'Sixty poles hold each other up',p4:'Each uyq is tied to the lattice, and its
 h5:'The house gets dressed',p5:'Felt is pressed from sheep’s wool. It keeps heat in during winter and out during summer. Tuyrlyq covers the walls, uzik the dome, and tundik the ring: it is pulled aside to let in light.',
 h6:'The sun works as a clock',p6:'The door traditionally faced south. Light from the shanyraq travels around the yurt during the day, and people read the time from it. Move the sun.',l6:'Time',note6:'Sun position calculated for the latitude of Ulytau, 48.6°, on a summer day.',
 play:'Play the dombyra',
-h7:'In the morning it folds again',p7:'A yurt leaves no foundation. Where it stood there is flattened grass, and that soon stands up too. The craft of making yurts has been on UNESCO’s intangible heritage list since 2014.',again:'Start the day again',by:'Made by Eldar Kenzhebayev',src:'Source: UNESCO'};
+h7:'In the morning it folds again',p7:'A yurt leaves no foundation. Where it stood there is flattened grass, and that soon stands up too. The craft of making yurts has been on UNESCO’s intangible heritage list since 2014.',again:'Start the day again',by:'Made by Eldar Kenzhebayev',src:'Source: UNESCO',
+no3d:'The 3D scene did not load: the CDN is unreachable or the browser does not support WebGL. The story below works without it.',
+n7:'Tea',
+h8:'A guest is given tea first',
+p8:'The samovar is boiling, and there are baursaks, qurt and honey on the table. A bowl is never filled to the brim: the tea stays hot, and the hostess pours more often and talks with the guest longer.',
+p8b:'Behind it are a saddle and a wolf skin, and by the other wall a besik, the cradle. You can rock it.',
+pour:'Pour tea',
+h9:'In the evening everyone goes to the altybaqan',
+p9:'Alty baqan means “six poles”. They are tied in threes, a crossbar goes on top and a swing hangs from it. Young people met here to swing and sing until night.',
+push:'Push the swing',
+title:'Kiiz úi, the Kazakh yurt',desc:'A house that folds: a yurt assembles itself while one day passes over the steppe.',nav:'Sections',stage:'3D model of a yurt on the steppe'};
+const KK={skip:'Мазмұнға өту',
+n5:'Киіз',
+n6:'Ішінде',
+hero:'Жиналатын үй. Отбасы оны бірде-бір шегесіз бір-екі сағатта тігіп, көшкенде өзімен бірге алып кеткен.',
+undo:'Үйді жығу',
+h1:'Бүкіл үй көз алдыңызда',
+p1:'Алты қанат кереге, алпыс уық, бір шаңырақ, есік және оралған киіз. Үйді осылай түйе мен атқа артып көшірген. Әрі қарай айналдырыңыз, үй қайта тігіледі.',
+h2:'Созылатын қабырға',
+p2:'Кереге айқасқан ағаштардан құралып, қиылысқан жерлері бекітіледі. Бұл қайшы сияқты механизм: кереге кеңейген сайын аласарады. Қайшылы көтергіштер де осылай жұмыс істейді.',
+l2:'Керегені созып көріңіз',
+h3:'Шаңырақты бос кеңістікке көтереді',
+p3:'Уықтар жеткенше шаңырақты бақанмен тіреп тұрады. Одан түтін шығып, жарық түседі. Ол Қазақстанның елтаңбасында бейнеленген, ал «шаңырақ» сөзі отбасын да білдіреді.',
+h4:'Алпыс уық бір-бірін ұстап тұр',
+p4:'Уықты керегеге байлап, жоғарғы ұшын шаңыраққа кіргізеді. Шаңырақ төмен басады, уықтар оны жан-жақтан тіреп тұрады. Енді бақан керек емес: күмбез ішкі тіреусіз тұрады.',
+h5:'Үй киінеді',
+p5:'Киізді қой жүнінен басады. Ол қыста жылуды сақтап, жазда ыстықты өткізбейді. Керегені туырлық, уықты үзік, шаңырақты түңдік жабады: жарық керек кезде түңдікті ашады.',
+h6:'Күн сағат болып тұр',
+p6:'Есікті дәстүр бойынша оңтүстікке қаратқан. Шаңырақтан түскен сәуле күні бойы үйді айналып өтеді, адамдар уақытты содан білген. Күнді жылжытып көріңіз.',
+l6:'Уақыт',
+note6:'Күннің орны Ұлытау ендігі, 48,6° үшін, жазғы күнге есептелген.',
+play:'Домбыра тарту',
+h7:'Таңертең оны қайта жинайды',
+p7:'Киіз үйден іргетас қалмайды. Орнында жаншылған шөп қана қалады, ол да көп ұзамай көтеріледі. Киіз үй жасау өнері 2014 жылдан бері ЮНЕСКО-ның материалдық емес мұра тізімінде.',
+again:'Күнді қайта бастау',
+by:'Жасаған Кенжебаев Эльдар',
+src:'Дереккөз: ЮНЕСКО',
+no3d:'Үшөлшемді көрініс жүктелмеді: CDN-мен байланыс жоқ немесе браузер WebGL-ді қолдамайды. Төменде мәтіні берілген.',
+n7:'Шай',
+h8:'Қонаққа алдымен шай береді',
+p8:'Самауыр қайнап тұр, дастарқанда бауырсақ, құрт пен бал бар. Кесені толтырып құймайды: шай суымайды, ал үй иесі жиі құйып, қонақпен ұзағырақ әңгімелеседі.',
+p8b:'Артында ер мен қасқыр терісі, арғы қабырға жанында бесік тұр. Оны тербетуге болады.',
+pour:'Шай құю',
+h9:'Кешке бәрі алтыбақанға барады',
+p9:'Алтыбақан «алты бақан» деген сөз. Оларды үш-үштен байлап, үстіне көлденең ағаш салып, әткеншек іледі. Жастар осында жиналып, түнге дейін тербеліп, ән айтқан.',
+push:'Тербету',
+title:'Киіз үй',desc:'Жиналатын үй: далада бір күн өткенше киіз үй бөлшектерден тігіледі.',nav:'Бөлімдер',stage:'Даладағы киіз үйдің үшөлшемді моделі'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RU={};$$('[data-i]').forEach(e=>RU[e.dataset.i]=e.textContent);
-let lang='ru';
+Object.assign(RU,{title:document.title,desc:$('meta[name=description]').content,nav:'Разделы',stage:$('#stage').getAttribute('aria-label')});
+const TXT={ru:RU,en:EN,kk:KK};let lang='ru';
 try{lang=localStorage.getItem('yurt-lang')||'ru'}catch{}
-const setLang=l=>{lang=l;document.documentElement.lang=l;
-  $$('[data-i]').forEach(e=>e.textContent=(l==='en'?EN:RU)[e.dataset.i]);
-  $('#lang').textContent=l==='en'?'RU':'EN';$('#lang').setAttribute('aria-label',l==='en'?'Переключить на русский':'Switch to English');
+if(!TXT[lang])lang='ru';
+const setLang=l=>{lang=l;const X=TXT[l];document.documentElement.lang=l;
+  $$('[data-i]').forEach(e=>e.textContent=X[e.dataset.i]);
+  document.title=X.title;$('meta[name=description]').content=X.desc;$('header nav').setAttribute('aria-label',X.nav);$('#stage').setAttribute('aria-label',X.stage);
+  $$('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
   try{localStorage.setItem('yurt-lang',l)}catch{}
   dispatchEvent(new Event('langchange2'))};
-$('#lang').onclick=()=>setLang(lang==='en'?'ru':'en');
+$$('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+/* Модули загружаются до события load. Если сцены к нему нет, остаётся обычная страница с текстом */
+addEventListener('load',()=>{if(!window.__yurt)document.documentElement.classList.add('no3d')});
 $('#word').innerHTML=[...'Киіз үй'].map(c=>c===' '?'&nbsp;':`<span>${c}</span>`).join('');
 setLang(lang);
 </script>
@@ -254,10 +336,11 @@ const doorTex=tex(256,860,(x,w,h)=>{x.fillStyle='#A51E1C';x.fillRect(0,0,w,h);x.
   for(const[y,H]of[[26,250],[300,250],[574,256]]){x.strokeRect(24,y,w-48,H);horn(x,w/2,y+H/2,66,'#F6F0E2')}});
 
 /* ───────── Земля, трава, дальние сопки ───────── */
+const land=(x,z,d=Math.hypot(x,z))=>ss(14,60,d)*(Math.sin(x*.07+1)*Math.cos(z*.06)*1.1+Math.sin(x*.19+z*.13)*.25)-ss(40,120,d)*1.5;
 const groundM=std({color:'#6d7038',roughness:1});
 {const g=new THREE.PlaneGeometry(260,260,120,120).rotateX(-Math.PI/2),p=g.attributes.position;
  for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);
-   p.setY(i,ss(14,60,d)*(Math.sin(x*.07+1)*Math.cos(z*.06)*1.1+Math.sin(x*.19+z*.13)*.25)-ss(40,120,d)*1.5)}
+   p.setY(i,land(x,z,d))}
  g.computeVertexNormals();const o=add(g,groundM);o.castShadow=false}
 const packed=add(new THREE.CircleGeometry(3.25,64).rotateX(-Math.PI/2),std({color:'#8b7b4a',roughness:1}));packed.position.y=.008;packed.castShadow=false;
 const wind={value:0};
@@ -289,7 +372,7 @@ const grassM=new THREE.MeshLambertMaterial({color:'#fff',side:THREE.DoubleSide})
    const patch=Math.sin(p.x*.42+1.3)*Math.cos(p.z*.37)+Math.sin(p.x*.17-p.z*.23);
    const feather=rnd()>.9-.07*patch;q.setFromAxisAngle(up,rnd()*Math.PI);s.set(.62+r*.06,(.13+rnd()*.2)*(feather?1.8:1)*(1+r*.012),1);
    o.setMatrixAt(i,m.compose(p,q,s));o.setColorAt(i,col.copy(tones[feather?3+(rnd()*2|0):rnd()*3|0]).multiplyScalar(.85+rnd()*.3+patch*.07))}}
-const ridges=[[46,2.4,.45],[66,4.6,.7],[88,7.6,.92]].map(([r,h,mix],k)=>{const g=new THREE.CylinderGeometry(r,r,1,180,1,true),p=g.attributes.position;
+const ridges=[[46,2.2,.45]].map(([r,h,mix],k)=>{const g=new THREE.CylinderGeometry(r,r,1,180,1,true),p=g.attributes.position;
   for(let i=0;i<p.count;i++){const a=Math.atan2(p.getX(i),p.getZ(i));
     p.setY(i,p.getY(i)>0?h*(.42+.3*Math.sin(a*3+k*2)+.17*Math.sin(a*8+k)+.09*Math.sin(a*19+k*5)+.03*Math.sin(a*43)):-6)}
   const m=new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,toneMapped:false});const o=new THREE.Mesh(g,m);o.renderOrder=-5+(-k);scene.add(o);return{m,mix}});
@@ -443,6 +526,99 @@ const fluffM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniform
 {const n=small?120:320,v=[],s=[];for(let i=0;i<n;i++){v.push(rnd()*22-11,.25+rnd()*rnd()*3.6,rnd()*17-5);s.push(rnd())}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('s',new THREE.Float32BufferAttribute(s,1));const o=new THREE.Points(g,fluffM);o.frustumCulled=false;scene.add(o)}
 
+/* ───────── Горы: гранитные гряды, как в Улытау, без снега ───────── */
+const hash2=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
+const noise2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);
+  return lerp(lerp(hash2(i,j),hash2(i+1,j),u),lerp(hash2(i,j+1),hash2(i+1,j+1),u),v)};
+const ridged=(x,y)=>{let s=0,a=.55,f=1,p=1;for(let i=0;i<5;i++){const n=1-Math.abs(noise2(x*f+i*17,y*f+i*9)*2-1);s+=n*n*a*p;p=clamp(n*1.3);a*=.5;f*=2.07}return s};
+const mountM=new THREE.ShaderMaterial({uniforms:{uL:{value:new V3(0,1,0)},uS:{value:new Color()},uA:{value:new Color()},uG:{value:new Color()},uH:{value:new Color()},uK:{value:1}},
+  vertexShader:'varying vec3 n,p;void main(){n=normal;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec3 n,p;uniform vec3 uL,uS,uA,uG,uH;uniform float uK;void main(){vec3 N=normalize(n);
+    float steep=smoothstep(.93,.68,N.y);vec3 c=mix(uG*.55,vec3(.42,.31,.29),clamp(steep+smoothstep(5.,13.,p.y)*.5,0.,1.));
+    vec3 l=uA*(.42+.3*N.y)+uS*max(0.,dot(N,uL))*uK;float haze=clamp(.36+smoothstep(8.,-1.,p.y)*.42+smoothstep(62.,130.,length(p.xz))*.14,0.,.9);
+    gl_FragColor=vec4(mix(c*l,uH,haze),1.);
+    #include <colorspace_fragment>
+  }`});
+{const A=small?260:480,B=small?26:46,v=[],ix=[];
+ for(let j=0;j<=B;j++)for(let i=0;i<=A;i++){const a=i/A*Math.PI*2,q=j/B,r=60+q*68,X=Math.sin(a)*r,Z=Math.cos(a)*r;
+   const env=.5+.32*Math.sin(a*2+2.9)+.18*Math.sin(a*5+.6),rise=ss(0,.62,q)*(1-ss(.8,1,q)*.55);
+   v.push(X,-2.5+rise*(3+env*13)*(.35+.85*Math.pow(ridged(X*.03+40,Z*.03+40),.8)),Z);
+   if(i<A&&j<B){const k=j*(A+1)+i;ix.push(k,k+1,k+A+1,k+1,k+A+2,k+A+1)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
+ const nr=g.attributes.normal;for(let i=0;i<nr.count;i++)if(nr.getY(i)<0)nr.setXYZ(i,-nr.getX(i),-nr.getY(i),-nr.getZ(i));
+ mountM.side=THREE.DoubleSide;const o=new THREE.Mesh(g,mountM);o.renderOrder=-4;scene.add(o)}
+
+/* ───────── Лошади: тело задано формулой расстояния и превращено в сетку при загрузке ───────── */
+const HORSE=[ // ax,ay,az, bx,by,bz, радиус a, радиус b, тон, сглаживание
+ [-.52,1.03,0,.4,1.0,0,.285,.27,1,.12],[-.1,.93,0,.12,.92,0,.28,.28,.94,.12],[-.6,1.09,0,-.5,1.1,0,.27,.26,1,.12],[.5,1.0,0,.58,1.04,0,.235,.2,1,.12],[.3,1.24,0,.44,1.27,0,.12,.13,1,.12],
+ [.55,1.14,0,.98,1.62,0,.2,.105,1,.12],[1.0,1.65,0,1.32,1.33,0,.105,.058,1,.05],[1.03,1.56,0,1.13,1.48,0,.088,.07,1,.05],[1.31,1.335,0,1.345,1.3,0,.062,.05,.5,.03],
+ ...[-1,1].flatMap(s=>[[.98,1.73,s*.045,1.0,1.85,s*.06,.03,.01,.8,.02],
+  [.47,.92,s*.13,.49,.52,s*.125,.115,.056,1,.07],[.49,.52,s*.125,.485,.13,s*.125,.05,.034,.45,.03],[.485,.12,s*.125,.52,.035,s*.125,.04,.056,.14,.02],
+  [-.6,.98,s*.13,-.52,.64,s*.13,.175,.09,1,.08],[-.52,.64,s*.13,-.72,.47,s*.125,.08,.05,.9,.04],[-.72,.47,s*.125,-.68,.13,s*.125,.046,.035,.45,.03],[-.68,.12,s*.125,-.645,.035,s*.125,.04,.056,.14,.02]]),
+ [-.84,1.17,0,-1.0,.95,0,.04,.07,.16,.03],[-1.0,.95,0,-.99,.42,0,.075,.025,.12,.03],
+ [.5,1.34,.0,.9,1.73,.0,.055,.05,.13,.02],[.55,1.27,.075,.88,1.6,.075,.07,.045,.13,.02],[.97,1.77,0,1.1,1.62,0,.035,.02,.13,.02]];
+const horseD=(x,y,z)=>{let d=9,best=9,tone=1;for(let i=0;i<HORSE.length;i++){const c=HORSE[i],X=c[3]-c[0],Y=c[4]-c[1],Z=c[5]-c[2],px=x-c[0],py=y-c[1],pz=z-c[2];
+   const h=clamp((px*X+py*Y+pz*Z)/(X*X+Y*Y+Z*Z)),e=Math.hypot(px-X*h,py-Y*h,(pz-Z*h)*(i<6?1.18:1))-(c[6]+(c[7]-c[6])*h);
+   if(e<best){best=e;tone=c[8]}const k=c[9],m=Math.max(0,k-Math.abs(d-e))/k;d=Math.min(d,e)-m*m*k*.25}
+  horseD.tone=tone;return d};
+function surface(f,lo,hi,s){                        // surface nets: по вершине на каждую ячейку, где формула меняет знак
+  const n=lo.map((a,i)=>Math.ceil((hi[i]-a)/s)+1),[X,Y,Z]=n,at=(i,j,k)=>i+X*(j+Y*k),D=new Float32Array(X*Y*Z),id=new Int32Array(X*Y*Z).fill(-1),v=[],nr=[],c=[],ix=[];
+  for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const d=D[at(i,j,k)]=f(lo[0]+i*s,lo[1]+j*s,lo[2]+k*s);
+    for(let q=Math.floor((d/1.2-.04)/s);q>0&&i<X-1;q--)D[at(++i,j,k)]=1}   // далеко от тела считать незачем
+  const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+  for(let k=0;k<Z-1;k++)for(let j=0;j<Y-1;j++)for(let i=0;i<X-1;i++){const q=[];for(let m=0;m<8;m++)q.push(D[at(i+(m&1),j+(m>>1&1),k+(m>>2))]);
+    let a=0,b=0,e=0,cnt=0;for(const[p,r]of E)if(q[p]<0!==q[r]<0){const t=q[p]/(q[p]-q[r]);a+=lerp(p&1,r&1,t);b+=lerp(p>>1&1,r>>1&1,t);e+=lerp(p>>2,r>>2,t);cnt++}
+    if(!cnt)continue;id[at(i,j,k)]=v.length/3;const x=lo[0]+(i+a/cnt)*s,y=lo[1]+(j+b/cnt)*s,z=lo[2]+(k+e/cnt)*s,h=.012;v.push(x,y,z);
+    const N=new V3(f(x+h,y,z)-f(x-h,y,z),f(x,y+h,z)-f(x,y-h,z),f(x,y,z+h)-f(x,y,z-h)).normalize();nr.push(N.x,N.y,N.z);f(x,y,z);c.push(f.tone,f.tone,f.tone)}
+  for(let k=1;k<Z-1;k++)for(let j=1;j<Y-1;j++)for(let i=1;i<X-1;i++){const o=D[at(i,j,k)]<0;
+    const quad=(a,b,e,g,flip)=>flip?ix.push(a,e,b,a,g,e):ix.push(a,b,e,a,e,g);
+    if(o!==D[at(i+1,j,k)]<0)quad(id[at(i,j-1,k-1)],id[at(i,j,k-1)],id[at(i,j,k)],id[at(i,j-1,k)],!o);
+    if(o!==D[at(i,j+1,k)]<0)quad(id[at(i-1,j,k-1)],id[at(i-1,j,k)],id[at(i,j,k)],id[at(i,j,k-1)],!o);
+    if(o!==D[at(i,j,k+1)]<0)quad(id[at(i-1,j-1,k)],id[at(i,j-1,k)],id[at(i,j,k)],id[at(i-1,j,k)],!o)}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);return g}
+const HERD=[ // x, z, куда смотрит, рост, масть, фаза; у идущих вместо места центр и радиус круга
+ [-6.9,-3.4,.5,1,'#8a4a24',0],[-9.6,-6.8,2.6,1.04,'#5c3420',1.9],[-8.3,-7.6,2.2,.66,'#a8693a',3.1],[-12.2,-4.6,-.4,1,'#b9ab97',4.2],[-13.8,-10.5,.9,1.02,'#3a2a24',5.5],
+ [12.4,-9.6,2.9,1,'#a8622f',2.4],[14.6,-7.4,.3,.98,'#c9a46a',.8],[10.2,-13.2,3.6,1.03,'#6b3a22',3.7],
+ [-11,-17,5.5,1.02,'#94502a',0,1],[-11,-17,6.6,.98,'#d2c5b0',2.2,1],[16,-19,6,1,'#4a2d20',1.1,1]];
+if(small)HERD.splice(8,3);                          // на телефоне табун меньше
+const horseM=std({vertexColors:true,roughness:.62});
+horseM.onBeforeCompile=s=>{s.vertexShader=`attribute vec3 iA;
+ vec2 rz(vec2 p,float a){float c=cos(a),q=sin(a);return vec2(c*p.x-q*p.y,q*p.x+c*p.y);}
+ void gait(inout vec3 p,inout vec3 n,vec3 o){
+  float leg=smoothstep(.95,.62,o.y)*step(-.83,o.x),fr=step(0.,o.x),ph=iA.y+(fr>.5?0.:1.57)+(o.z>0.?3.1416:0.);
+  float a=iA.z*sin(ph)*leg,kn=iA.z*max(0.,cos(ph))*smoothstep(.55,.42,o.y)*leg*1.3;
+  vec2 h=vec2(fr>.5?.48:-.58,.95),k=vec2(fr>.5?.49:-.68,.5);p.xy=k+rz(p.xy-k,-kn);n.xy=rz(n.xy,-kn);p.xy=h+rz(p.xy-h,a);n.xy=rz(n.xy,a);
+  float tail=smoothstep(-.84,-.9,o.x)*smoothstep(1.15,.5,o.y);p.z+=tail*sin(iA.y*.9+iA.x*2.)*.09;
+  float hd=smoothstep(-.02,.16,dot(o.xy-vec2(1.,1.62),vec2(.7,-.7)))*step(.9,o.x);float b=hd*iA.x*.8;p.xy=vec2(1.,1.62)+rz(p.xy-vec2(1.,1.62),b);n.xy=rz(n.xy,b);
+  float w=smoothstep(.02,.62,dot(o.xy-vec2(.5,1.13),vec2(.67,.74)))*step(.42,o.x)*step(1.,o.y);float g=-iA.x*1.8*w;p.xy=vec2(.5,1.13)+rz(p.xy-vec2(.5,1.13),g);n.xy=rz(n.xy,g);}
+`+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normal;vec3 hp=position;gait(hp,objectNormal,position);').replace('#include <begin_vertex>','vec3 transformed=hp;')};
+const horseG=surface(horseD,[-1.14,-.06,-.36],[1.46,1.95,.36],small?.042:.03);
+const horses=inst(horseG,horseM,HERD.length),iA=new THREE.InstancedBufferAttribute(new Float32Array(HERD.length*3),3);horseG.setAttribute('iA',iA);horses.castShadow=horses.receiveShadow=false;
+HERD.forEach((h,i)=>horses.setColorAt(i,new Color(h[4])));
+const blobM=new THREE.MeshBasicMaterial({map:tex(64,64,(x,w)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#0a0d12b0');g.addColorStop(1,'#0a0d1200');x.fillStyle=g;x.fillRect(0,0,w,w)}),transparent:true,depthWrite:false});
+const blobs=inst(new THREE.PlaneGeometry(2.7,1.25).rotateX(-Math.PI/2),blobM,HERD.length);blobs.castShadow=blobs.receiveShadow=false;
+function herd(tm){HERD.forEach(([x,z,a,s,,f,go],i)=>{let g,ph=tm*.7+f,amp=0,yw=a-Math.PI/2;
+    if(go){const b=f-tm*.62/a;x+=Math.cos(b)*a;z+=Math.sin(b)*a;yw=Math.atan2(Math.cos(b),Math.sin(b));s=1;g=.12+.05*Math.sin(tm*2);ph=tm*2.6+f*3;amp=.36}
+    else g=.93*ss(-.55,.1,Math.sin(tm*.13+f*1.7))+.03*Math.sin(tm*1.9+f);
+    iA.setXYZ(i,g,ph,amp);T.q.setFromAxisAngle(UP,yw);T.p.set(x,land(x,z),z);T.s.setScalar(s);horses.setMatrixAt(i,T.m.compose(T.p,T.q,T.s));T.p.y+=.05;blobs.setMatrixAt(i,T.m.compose(T.p,T.q,T.s));T.s.setScalar(1)});
+  iA.needsUpdate=horses.instanceMatrix.needsUpdate=blobs.instanceMatrix.needsUpdate=true}
+
+/* ───────── Алтыбақан: шесть жердей, перекладина и качели-маятник ───────── */
+const alty=new THREE.Group();alty.position.set(7.4,0,-2.6);alty.rotation.y=.42;scene.add(alty);
+const rod=(a,b,r,m,p,r2=r)=>{const A=new V3(...a),B=new V3(...b),d=B.clone().sub(A),o=add(new THREE.CylinderGeometry(r2,r,d.length(),9),m,p);o.position.copy(A).addScaledVector(d,.5);o.quaternion.setFromUnitVectors(UP,d.normalize());return o};
+const BAR=3.05,ROPE=2.5;
+for(const s of[-1,1]){for(const[x,z]of[[.25,1.15],[.25,-1.15],[1.25,0]]){const top=new V3(s*1.75,BAR+.04,0),ft=new V3(s*(1.75+x),-.05,z),e=top.clone().add(top.clone().sub(ft).multiplyScalar(.12));rod(ft.toArray(),e.toArray(),.05,M.raw,alty,.036)}
+  for(let i=0;i<4;i++){const o=add(new THREE.TorusGeometry(.085,.016,6,16),M.rope,alty);o.position.set(s*1.75+(i-1.5)*.03,BAR,0);o.rotation.y=Math.PI/2}}
+rod([-2.05,BAR,0],[2.05,BAR,0],.05,M.wood,alty);
+const swing=new THREE.Group();swing.position.y=BAR;alty.add(swing);
+for(const s of[-1,1]){rod([s*.5,0,0],[s*.42,-ROPE,-.0],.014,M.rope,swing);const o=add(new THREE.TorusGeometry(.066,.015,6,16),M.rope,swing);o.position.x=s*.5;o.rotation.y=Math.PI/2}
+add(new THREE.BoxGeometry(.98,.045,.3),M.wood2,swing).position.y=-ROPE;
+add(new THREE.BoxGeometry(.72,.035,.28),std({map:beltTex,roughness:1}),swing).position.y=-ROPE+.035;
+const PERIOD=2*Math.PI*Math.sqrt(ROPE/9.81);let swA=.05,swV=0;
+const push=()=>{swV+=(swV>=0?1:-1)*.75;swV=clamp(swV,-1.7,1.7)};
+const hitBox=(p,w,h,d,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));o.position.set(x,y,z);p.add(o);return o};
+const hitSwing=hitBox(swing,1.3,2.6,.6,0,-1.35,0);
+
 /* ───────── Очаг: камни, поленья, пламя на шейдере ───────── */
 const hearth=new THREE.Group();hearth.position.copy(FIRE);scene.add(hearth);
 {const ash=add(new THREE.CircleGeometry(.62,28).rotateX(-Math.PI/2),std({color:'#4b4238',roughness:1}),hearth);ash.position.y=.012;ash.castShadow=false;
@@ -486,9 +662,9 @@ const strings=[];
  const sm=std({color:'#fff6dc',roughness:.3,emissive:'#6b5a30'});for(const x of[-.0085,.0085]){const o=add(new THREE.CylinderGeometry(.0016,.0016,.95,5),sm,dom);o.position.set(x,.345,.0335);strings.push({o,x,a:0})}
  dom.scale.setScalar(1.5);dom.position.set(1.2,.34,-1.98);dom.rotation.set(-.2,-.24,-.13)}
 const hitDom=new THREE.Mesh(new THREE.BoxGeometry(.42,1.2,.16),new THREE.MeshBasicMaterial({visible:false}));hitDom.position.set(0,.36,0);dom.add(hitDom);
-let ac=null;const bufs={};
+let ac=null;const bufs={},audio=()=>{ac??=new(self.AudioContext||self.webkitAudioContext)();if(ac.state==='suspended')ac.resume()};
 function pluck(f,when=0,str=0,vol=.5){
-  ac??=new(self.AudioContext||self.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  audio();
   const sr=ac.sampleRate,k=Math.round(f);if(!bufs[k]){const b=ac.createBuffer(1,sr*1.9,sr),d=b.getChannelData(0),n=Math.round(sr/f-.5),ring=new Float32Array(n);
     let q=0;for(let i=0;i<n;i++){q=q*.45+(Math.random()*2-1)*.55;ring[i]=q}
     for(let i=0,j=0;i<d.length;i++){const nx=(j+1)%n;d[i]=ring[j]*1.5;ring[j]=(ring[j]*.52+ring[nx]*.48)*.9955;j=nx}bufs[k]=b}
@@ -501,6 +677,109 @@ function tune(){const now=performance.now();if(now<playing)return;const B=.17;
   const mel=[5,5,8,10,8,5,3,5, 5,8,10,12,10,8,10,8, 12,12,15,12,10,8,10,5, 3,5,8,5,3,0,3,5];
   mel.forEach((n,i)=>{const t=.05+i*B+(i%2?.02:0);pluck(semi(n),t,1,i%4?.34:.48);if(i%2===0)pluck(D3,t+.006,0,i%4?.2:.32)});
   pluck(semi(5),.05+32*B,1,.5);pluck(D3,.05+32*B,0,.4);playing=now+33*B*1000}
+
+/* ───────── Металл отражает маленькую нарисованную комнату ───────── */
+const env=(()=>{const s=new THREE.Scene(),b=(c,x,y,z,w,h,d)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new Color(c).multiplyScalar(c==='#fff4dc'?9:1),side:THREE.DoubleSide}));o.position.set(x,y,z);s.add(o)};
+  b('#5a4436',0,0,0,12,8,12);b('#8a2a22',0,-3.6,0,11,.4,11);b('#fff4dc',0,3.6,0,2.6,.3,2.6);b('#d9cdb8',-5,.5,0,.3,2.4,8);b('#d9cdb8',5,.5,0,.3,2.4,8);b('#fff4dc',0,.4,5.6,1.4,2.6,.2);
+  const p=new THREE.PMREMGenerator(renderer),t=p.fromScene(s,.03).texture;p.dispose();return t})();
+const metal=(c,r=.25)=>std({color:c,metalness:1,roughness:r,envMap:env,envMapIntensity:1.15});
+const brass=metal('#E2AE55'),silver=metal('#D5D8DE',.3);
+const lathe=(pts,m,p,n=40)=>add(new THREE.LatheGeometry(pts.map(q=>new THREE.Vector2(...q)),n),m,p);
+
+/* ───────── Дастархан: низкий стол, самовар, пиалы, баурсаки ───────── */
+const tea=new THREE.Group();tea.position.set(-.1,.02,-.62);inner.add(tea);const props=[tea];
+const TBL=.3;
+add(new THREE.CylinderGeometry(.66,.64,.045,56),[M.wood2,std({map:tex(1024,1024,(x,w)=>{const c=w/2,ring=(r,k)=>{x.fillStyle=k;x.beginPath();x.arc(c,c,r,0,7);x.fill()};ring(520,'#8E1B1A');ring(470,'#F2C14A');ring(462,'#F4ECDA');ring(330,'#1E4F8F');ring(322,'#F4ECDA');
+  for(let i=0;i<14;i++){x.save();x.translate(c,c);x.rotate(i/14*Math.PI*2);horn(x,0,-398,44,'#B4231F');x.restore()}}),roughness:.8}),M.wood2],tea).position.y=TBL-.023;
+for(let i=0;i<4;i++){const a=i*Math.PI/2+.78;rod([Math.cos(a)*.44,0,Math.sin(a)*.44],[Math.cos(a)*.4,TBL-.04,Math.sin(a)*.4],.034,M.wood,tea,.045)}
+/* Көрпе вокруг стола */
+['#1E4F8F','#B4231F','#2E7D6B','#B4231F','#1E4F8F'].forEach((c,i)=>{const a=(i-2)*.95+Math.PI,o=add(new THREE.CapsuleGeometry(.06,.72,5,14).rotateZ(Math.PI/2),std({map:tex(256,64,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);for(let k=0;k<4;k++)horn(x,32+k*64,34,17,'#F2C14A',k%2?-1:1)},2,2),roughness:1}),tea);
+  o.scale.set(1,.75,3.9);o.position.set(Math.sin(a)*1.06,.04,Math.cos(a)*1.06);o.rotation.y=a});
+const sam=new THREE.Group();sam.position.set(-.24,TBL,-.2);tea.add(sam);
+lathe([[0,0],[.095,0],[.1,.014],[.082,.03],[.04,.05],[.036,.075],[.062,.092],[.098,.13],[.121,.19],[.128,.25],[.122,.3],[.112,.325],[.12,.335],[.118,.347],[.08,.362],[.045,.372],[.045,.41],[.058,.418],[.056,.43],[0,.432]],brass,sam);
+for(const s of[-1,1]){const h=add(new THREE.TorusGeometry(.036,.009,8,20,Math.PI*1.25),brass,sam);h.position.set(s*.135,.255,0);h.rotation.set(0,0,s>0?-2:-.2+Math.PI-1.05);rod([s*.166,.235,0],[s*.166,.275,0],.012,M.wood2,sam)}
+const tapA=.85,tap=new THREE.Group();tap.rotation.y=tapA;sam.add(tap);       // кран смотрит на гостя
+rod([0,.135,.09],[0,.13,.185],.01,brass,tap);rod([0,.14,.178],[0,.1,.186],.009,brass,tap);rod([0,.13,.165],[0,.175,.165],.006,brass,tap);rod([-.025,.176,.165],[.025,.176,.165],.007,brass,tap);
+/* Чайник для крепкой заварки стоит на самоваре */
+const porc=std({map:tex(512,128,(x,w,h)=>{x.fillStyle='#FBF8F0';x.fillRect(0,0,w,h);x.fillStyle='#1E4F8F';x.fillRect(0,34,w,58);for(let i=0;i<8;i++)horn(x,32+i*64,66,20,'#F2C14A',i%2?-1:1)}),roughness:.22,side:THREE.DoubleSide});
+const pot=new THREE.Group();pot.position.y=.43;sam.add(pot);
+lathe([[0,0],[.04,0],[.062,.025],[.07,.055],[.058,.085],[.036,.1],[.03,.108],[.012,.114],[.012,.126],[0,.13]],porc,pot);
+{const c=new THREE.CatmullRomCurve3([new V3(.06,.04,0),new V3(.095,.055,0),new V3(.108,.092,0)]);add(new THREE.TubeGeometry(c,10,.011,8),porc,pot);const h=add(new THREE.TorusGeometry(.03,.007,8,18),porc,pot);h.position.set(-.075,.055,0)}
+const cupG=new THREE.LatheGeometry([[0,.004],[.026,0],[.028,.009],[.046,.024],[.06,.046],[.066,.064],[.063,.064],[.056,.045],[.042,.026],[0,.018]].map(q=>new THREE.Vector2(...q)),32);
+const teaM=std({color:'#B9763F',roughness:.12}),cupAt=(x,z,full=.5)=>{const g=new THREE.Group();g.position.set(x,TBL,z);tea.add(g);add(cupG,porc,g);
+  const l=add(new THREE.CircleGeometry(1,28).rotateX(-Math.PI/2),teaM,g);l.castShadow=false;g.fill=k=>{l.visible=k>.02;l.position.y=lerp(.02,.058,k);l.scale.setScalar(lerp(.03,.0605,Math.sqrt(k)))};g.fill(full);return g};
+cupAt(.34,-.38);cupAt(-.47,.12);cupAt(.02,-.5);
+const guest=cupAt(.2,.38,.45);
+/* Баурсаки горкой, құрт и мёд */
+const dough=std({color:'#D08A3C',roughness:.75}),bowl=(x,z,s,m)=>{const g=new THREE.Group();g.position.set(x,TBL,z);g.scale.setScalar(s);tea.add(g);add(cupG,m,g);return g};
+bowl(.14,-.06,2.5,M.wood);
+{const g=new THREE.IcosahedronGeometry(.034,3),o=inst(g,dough,34,tea),p=new V3,q=new Q4,s=new V3,c=new Color;for(let i=0;i<34;i++){const l=i<16?0:i<27?1:i<33?2:3,n=[16,11,6,1][l],k=i-[0,16,27,33][l],r=n<2?0:[.112,.085,.045,0][l]*(k%3?1:.62);
+   p.set(.14+Math.cos(k/n*6.283+l)*r,TBL+.145+l*.04,-.06+Math.sin(k/n*6.283+l)*r);q.setFromEuler(new THREE.Euler(rnd()*6,rnd()*6,rnd()*6));s.set(1+rnd()*.3,.82+rnd()*.2,.95+rnd()*.25);o.setMatrixAt(i,T.m.compose(p,q,s));o.setColorAt(i,c.setHSL(.085,.05+rnd()*.3,.72+rnd()*.28))}}
+bowl(.44,.05,1.35,porc);{const k=std({color:'#F6EFDD',roughness:.95});for(let i=0;i<9;i++)add(new THREE.SphereGeometry(.02,10,8),k,tea).position.set(.44+Math.cos(i*2.4)*.042*(i<7),TBL+.058+(i>6)*.028+i*.0005,.05+Math.sin(i*2.4)*.042*(i<7))}
+const honey=bowl(-.12,.27,1.15,porc);{const h=add(new THREE.CircleGeometry(.056,24).rotateX(-Math.PI/2),std({color:'#E39A17',roughness:.08}),honey);h.position.y=.047}
+/* Струя и пар */
+const jet=add(new THREE.CylinderGeometry(.0045,.0032,1,8).translate(0,-.5,0),std({color:'#C98B50',roughness:.1}),tea);jet.castShadow=false;
+const TAP=new V3(-.24+Math.sin(tapA)*.186,TBL+.1,-.2+Math.cos(tapA)*.186),HOME=new V3(.2,TBL,.38);
+const steam=[...Array(14)].map((_,i)=>{const o=new THREE.Sprite(new THREE.SpriteMaterial({map:puffTex,transparent:true,depthWrite:false,rotation:i*1.3}));o.userData=i<6?[0,.56]:i<10?[1,.07]:[2,.07];tea.add(o);return o});
+let pour=-1;                                          // секунды с начала наливания
+function serve(dt,tm){
+  if(pour>=0){pour+=dt;const go=ss(0,.8,pour)*(1-ss(3.5,4.5,pour)),level=pour<.8?lerp(.45,0,ss(0,.7,pour)):lerp(0,.45,ss(1.2,3.1,pour));
+    guest.position.lerpVectors(HOME,T.p.set(TAP.x,TBL,TAP.z),go);guest.position.y+=.05*Math.sin(Math.PI*clamp(go))*(go<1);guest.fill(level);
+    jet.visible=pour>1.05&&pour<3.2;jet.position.copy(TAP);jet.scale.set(1,TAP.y-TBL-lerp(.02,.045,level),1);if(pour>4.6){pour=-1;guest.position.copy(HOME)}}
+  else jet.visible=false;
+  steam.forEach((o,i)=>{const[k,y]=o.userData,q=(tm*.24+i*.37)%1,b=k===0?sam.position:k===1?guest.position:T.p2.set(.34,TBL,-.38);
+    o.position.set(b.x+Math.sin(tm*.7+i*2)*.02*q,(k?b.y:TBL)+y+q*(k?.17:.3),b.z);o.scale.setScalar((k?.05:.07)+q*(k?.09:.17));o.material.opacity=Math.sin(Math.PI*q)*.34})}
+function pourTea(){if(pour>=0)return;pour=0;audio();const sr=ac.sampleRate,b=ac.createBuffer(1,sr*2.2,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.6+.4*Math.sin(i/sr*60+Math.sin(i/sr*23)*3));
+  const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+1.05;s.buffer=b;f.type='bandpass';f.Q.value=5;f.frequency.setValueAtTime(620,t);f.frequency.linearRampToValueAtTime(1500,t+2.1);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.setValueAtTime(.16,t+1.95);g.gain.linearRampToValueAtTime(0,t+2.15);s.connect(f).connect(g).connect(ac.destination);s.start(t)}
+const hitTea=hitBox(tea,.6,.7,.6,-.24,TBL+.3,-.2),hitCup=hitBox(tea,.2,.16,.2,.2,TBL+.05,.38);
+
+/* ───────── Бесік ───────── */
+const besik=new THREE.Group();besik.position.set(1.72,.02,-.72);besik.rotation.y=-.62;inner.add(besik);props.push(besik);
+const rock=new THREE.Group();besik.add(rock);
+{const L=.44,arch=new THREE.CatmullRomCurve3([[-.27,.05],[-.25,.3],[-.15,.55],[0,.64],[.15,.55],[.25,.3],[.27,.05]].map(p=>new V3(0,p[1],p[0])));
+ for(const s of[-1,1]){add(new THREE.TubeGeometry(arch,30,.02,8),M.wood,rock).position.x=s*L;
+   const k=add(new THREE.TorusGeometry(.62,.022,8,30,1.02).rotateZ(-Math.PI/2-.51).rotateY(Math.PI/2),M.wood2,rock);k.position.set(s*L,.642,0);
+   for(const y of[.2,.4])rod([s*L,y,-.24+(y-.2)*.2],[s*L,y,.24-(y-.2)*.2],.011,M.wood2,rock)}
+ rod([-L-.09,.64,0],[L+.09,.64,0],.022,M.wood2,rock);for(const s of[-1,1])add(new THREE.SphereGeometry(.036,16,12),brass,rock).position.set(s*(L+.1),.64,0);
+ for(const s of[-1,1])for(const y of[.14,.27])rod([-L,y,s*.21],[L,y,s*.21],.013,M.wood,rock);
+ add(new THREE.BoxGeometry(L*2,.02,.46),M.raw,rock).position.y=.12;
+ const q=add(new THREE.CapsuleGeometry(.09,.56,5,16).rotateZ(Math.PI/2),std({color:'#F4ECDA',roughness:1}),rock);q.scale.z=2.1;q.position.y=.2;
+ const cl=(x0,x1,map,drop)=>{const g=new THREE.PlaneGeometry(1,1,14,30),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)+.5,v=(p.getY(i))*2,a=Math.abs(v),e=Math.pow(a,.8);p.setXYZ(i,lerp(x0,x1,u),.668-e*drop-.02*Math.sin(u*Math.PI*5)*a,Math.sign(v)*(.05*Math.min(1,a*6)+.25*Math.sqrt(a))+Math.sin(u*19)*.012*a)}
+   g.computeVertexNormals();return add(g,std({map,roughness:1,side:THREE.DoubleSide}),rock)};
+ cl(-.4,.05,tex(256,512,(x,w,h)=>{x.fillStyle='#1E4F8F';x.fillRect(0,0,w,h);for(let k=0;k<6;k++){horn(x,64,45+k*84,30,'#F2C14A',k<3?1:-1);horn(x,192,45+k*84,30,'#F6F0E2',k<3?1:-1)}x.fillStyle='#F2C14A';x.fillRect(0,0,w,10);x.fillRect(0,h-10,w,10)}),.5)}
+let rkA=.02,rkV=0;const lull=()=>{rkV+=(rkV>=0?1:-1)*.62;rkV=clamp(rkV,-1,1)};
+const hitBesik=hitBox(rock,1.1,.72,.6,0,.36,0);
+
+/* ───────── Седло на козлах ───────── */
+const sad=new THREE.Group();sad.position.set(-1.78,.02,-1.02);sad.rotation.y=.95;inner.add(sad);props.push(sad);
+{rod([-.38,.56,0],[.38,.56,0],.045,M.raw,sad);for(const s of[-1,1])for(const z of[-1,1])rod([s*.32,.57,z*.02],[s*.38,0,z*.26],.022,M.raw,sad);
+ const drape=(L,W,y0,drop,m,f=()=>0)=>{const g=new THREE.PlaneGeometry(1,1,28,36),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)*2,v=p.getY(i)*2,a=Math.abs(v),b=a*W;   // спуск по боку: сначала вбок, потом вниз
+    p.setXYZ(i,u*L,y0-Math.pow(a,1.7)*drop+f(u,v),Math.sign(v)*(1-Math.exp(-b*3.2))*.34)}g.computeVertexNormals();return add(g,m,sad)};
+ drape(.36,.62,.628,.36,std({map:tex(512,512,(x,w,h)=>{x.fillStyle='#8E1B1A';x.fillRect(0,0,w,h);x.strokeStyle='#F2C14A';x.lineWidth=12;x.strokeRect(20,20,w-40,h-40);for(let i=0;i<4;i++)for(const y of[96,h-96])horn(x,80+i*117,y,46,'#F6F0E2',y<200?-1:1)}),roughness:1,side:THREE.DoubleSide}));
+ const hide=std({color:'#6E3A1C',roughness:.45,side:THREE.DoubleSide});
+ drape(.25,.4,.665,.17,hide,(u,v)=>(u>0?.13*Math.pow(u,3):-.09*Math.pow(-u,3)*-1)*(1-.75*v*v));
+ for(const[s,h,w]of[[1,.17,.085],[-1,.1,.13]]){const c=new THREE.CatmullRomCurve3([[-w-.05,-.09],[-w*.8,h*.45],[0,h],[w*.8,h*.45],[w+.05,-.09]].map(p=>new V3(0,p[1],p[0]))),o=add(new THREE.TubeGeometry(c,24,.021,10),M.wood2,sad);o.position.set(s*.245,.69,0);o.rotation.z=-s*.2;
+   const k=add(new THREE.TubeGeometry(c,24,.008,8),silver,sad);k.position.set(s*.265,.712,0);k.rotation.z=-s*.2}
+ for(const z of[-1,1]){rod([.05,.6,z*.225],[.05,.27,z*.33],.011,hide,sad);const t=add(new THREE.TorusGeometry(.062,.01,8,24),silver,sad);t.position.set(.05,.21,z*.335);rod([.0,.158,z*.335],[.1,.158,z*.335],.013,silver,sad)}}
+
+/* ───────── Волчья шкура: 16 слоёв, в каждом следующем остаётся меньше волосков ───────── */
+{const W=512,H=768,map=tex(W,H,(x)=>{x.clearRect(0,0,W,H);const c=W/2,shape=k=>{const P=new Path2D(),m=(a)=>a.map(([X,Y])=>[X,Y]);
+     const half=[[0,30],[20,36],[30,62],[56,48],[60,82],[50,120],[62,160],[92,186],[150,170],[214,196],[238,226],[226,254],[180,248],[128,262],[104,310],[98,380],[108,450],[138,494],[196,520],[232,566],[220,596],[190,590],[140,556],[92,552],[50,580],[30,610],[34,670],[24,725],[0,756]];
+     const all=[...half.map(([X,Y])=>[c+X,Y]),...m(half).reverse().map(([X,Y])=>[c-X,Y])];all.forEach(([X,Y],i)=>{const n=all[(i+1)%all.length];i?P.quadraticCurveTo(X,Y,(X+n[0])/2,(Y+n[1])/2):P.moveTo((X+n[0])/2,(Y+n[1])/2)});P.closePath();return P};
+   const P=shape();x.save();x.clip(P);x.fillStyle='#C2B6A4';x.fillRect(0,0,W,H);
+   x.filter='blur(16px)';x.fillStyle='#6a625a';x.beginPath();x.ellipse(c,350,50,290,0,0,7);x.fill();x.fillStyle='#544c46';x.fillRect(c-22,600,44,170);x.fillStyle='#D9CFBE';for(const s of[-1,1]){x.beginPath();x.ellipse(c+s*98,370,20,130,0,0,7);x.fill();x.beginPath();x.ellipse(c+s*28,120,13,26,0,0,7);x.fill()}x.filter='none';
+   for(let i=0;i<15000;i++){const X=rnd()*W,Y=rnd()*H,d=(X-c)/W,L=6+rnd()*13;x.strokeStyle=['#2c282630','#f4ead83a','#6b5f5230','#ffffff22'][rnd()*4|0];x.lineWidth=1.1;x.beginPath();x.moveTo(X,Y);x.lineTo(X+d*L*1.6,Y+L);x.stroke()}
+   x.fillStyle='#231f1d';for(const s of[-1,1]){x.beginPath();x.ellipse(c+s*15,86,5,7,s*.5,0,7);x.fill()}x.beginPath();x.ellipse(c,36,10,8,0,0,7);x.fill();x.restore()});
+ const LY=small?10:16,NX=18,NY=20,v=[],uv=[],l=[],nr=[],ix=[];
+ for(let k=0;k<LY;k++)for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const u=i/NX,w=j/NY,h=k/(LY-1),a=(u-.5)*1.0/2.9,r=2.885-h*.05;v.push(-Math.sin(a)*r,w*1.36-h*h*.028,-Math.cos(a)*r+2.885);nr.push(Math.sin(a)*.8,-.3,Math.cos(a));uv.push(1-u,1-w);l.push(h);   // мордой вниз: так шкура висит за хвост
+   if(i<NX&&j<NY){const q=k*(NX+1)*(NY+1)+j*(NX+1)+i;ix.push(q,q+1,q+NX+1,q+1,q+NX+2,q+NX+1)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('l',new THREE.Float32BufferAttribute(l,1));g.setIndex(ix);
+ const m=std({map,alphaTest:.5,roughness:1,side:THREE.DoubleSide});m.customProgramCacheKey=()=>'fur';
+ m.onBeforeCompile=s=>{s.vertexShader='attribute float l;varying float vL;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvL=l;');
+   s.fragmentShader='varying float vL;float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n'+s.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
+    {vec2 q=vMapUv*vec2(150.,200.);vec2 c=floor(q);float H=hs(c);if(vL>0.&&(H<vL*.92||length(fract(q)-.5)>.62*(1.05-vL*vL)))discard;diffuseColor.rgb*=.75+.75*vL;}`)};
+ const o=add(g,m,inner);props.push(o);o.castShadow=false;const a=Math.PI+.72;o.position.set(Math.sin(a)*2.885,.16,Math.cos(a)*2.885);o.rotation.y=a+Math.PI;}
 
 /* ───────── Солнце и цвет неба по часам ───────── */
 const LAT=48.6*Math.PI/180,DEC=20*Math.PI/180;
@@ -519,7 +798,9 @@ const skyAt=h=>{let i=0;while(i<SKY.length-2&&h>SKY[i+1][0])i++;const a=SKY[i],b
   return a.map((v,k)=>v.isColor?v.clone().lerp(b[k],t):lerp(v,b[k],t))};
 const css=c=>'#'+c.getHexString();
 
-/* ───────── Камера по сценам: T = номер секции + доля ───────── */
+/* ───────── Камера по сценам: R = номер секции + доля ─────────
+   Юрта собирается по своей шкале t. Пока идут чай и алтыбақан, она стоит на месте, поэтому t там останавливается. */
+const build=r=>key([[0,0],[6.62,6.62],[7.66,6.62],[8,6.95],[8.8,6.95],[9.2,7.2],[10,8]],r,(a,b)=>lerp(a[1],b[1],clamp((r-a[0])/(b[0]-a[0]))));
 const CAM=[ //T, позиция, взгляд, сдвиг кадра (доля ширины), fov
  [0,[0,1.25,13],[0,2.25,0],0,35],[.45,[0,1.3,12.4],[0,2.1,0],0,35],
  [1,[2.1,2.1,6.6],[.35,.42,.0],.18,35],[1.7,[.9,1.8,6.6],[.35,.42,.0],.18,35],
@@ -529,9 +810,11 @@ const CAM=[ //T, позиция, взгляд, сдвиг кадра (доля �
  [5.05,[4.8,1.9,11.2],[0,1.9,0],.2,35],[5.6,[2.2,1.6,11.4],[0,1.9,0],.2,35],
  [5.8,[0,1.35,7.5],[0,1.35,0],0,40],[5.93,[0,1.1,3.4],[0,1.3,-1],0,52],
  [6.08,[.15,.85,2.45],[0,1.95,-1.6],.16,76],[6.62,[-.1,.8,2.4],[0,2.05,-1.6],.16,76],
- [6.76,[0,1.1,3.4],[0,1.4,-1],0,55],[6.95,[-2,1.2,11],[0,2.2,0],.1,38],
- [7.2,[-3.2,.95,12.2],[0,2.5,0],.2,36],[8,[-1.4,.95,13],[0,2.6,0],.2,36]];
-const HOURS=[[0,6.1],[.6,6.7],[1,8],[2,9],[3,10],[4,11],[5,11.6],[5.7,12],[6.08,12.2],[6.6,16],[6.78,18.4],[7,19.4],[7.35,22],[8,22]];
+ [7.08,[.62,1.12,1.5],[-.5,.42,-1.05],-.17,54],[7.56,[.3,1.02,1.32],[-.5,.42,-1.05],-.17,54],
+ [7.76,[0,1.1,3.4],[0,1.3,-1],0,55],[7.94,[.9,1.25,7.2],[2.4,1.6,-1],.05,42],
+ [8.16,[2.6,1.35,6.6],[7.2,1.65,-2.6],.2,38],[8.72,[4.2,1.15,6.4],[7.4,1.75,-2.6],.2,38],
+ [9.2,[-3.2,.95,12.2],[0,2.5,0],.2,36],[10,[-1.4,.95,13],[0,2.6,0],.2,36]];
+const HOURS=[[0,6.1],[.6,6.7],[1,8],[2,9],[3,10],[4,11],[5,11.6],[5.7,12],[6.08,12.2],[6.6,16],[7.1,16.4],[7.6,17],[7.85,18.2],[8.7,18.9],[9,19.4],[9.35,22],[10,22]];
 const key=(tab,t,f)=>{let i=0;while(i<tab.length-2&&t>tab[i+1][0])i++;const a=tab[i],b=tab[i+1];return f(a,b,ss(a[0],b[0],t))};
 
 const secs=$$('main section'),pins=secs.map(s=>s.querySelector('.txt,.lead'));
@@ -544,9 +827,9 @@ const target=()=>{const y=scrollY;let i=0;while(i<secs.length-1&&y>=tops[i+1][0]
 
 function frame(dt,time){
   Tt=target();
-  if(reduced){Tc=[.0,1.4,2.7,3.6,4.7,5.6,6.3,7.6][Math.round(clamp(Tt-.35,0,7))]}
+  if(reduced){Tc=[.0,1.4,2.7,3.6,4.7,5.6,6.3,7.35,8.45,9.6][Math.round(clamp(Tt-.35,0,9))]}
   else Tc=first?Tt:lerp(Tc,Tt,1-Math.exp(-dt*6.5));
-  first=false;const t=Tc;
+  first=false;const rt=Tc,t=build(rt),teaS=ss(6.64,7.05,rt)*(1-ss(7.58,7.76,rt)),altS=ss(7.9,8.12,rt)*(1-ss(8.8,9.1,rt));
   wind.value=reduced?0:time;
 
   /* Что собрано. Сначала дом быстро разбирается (T .45–1.05), потом строится по порядку. */
@@ -577,8 +860,8 @@ function frame(dt,time){
   inner.visible=t<.5||t>5.3;
 
   /* Время суток */
-  let hour=key(HOURS,t,(a,b,k)=>lerp(a[1],b[1],k));
-  const inS=ss(6.0,6.1,t)*(1-ss(6.62,6.7,t));
+  let hour=key(HOURS,rt,(a,b,k)=>lerp(a[1],b[1],k));
+  const inS=ss(6.0,6.1,rt)*(1-ss(6.62,6.75,rt));
   if(hourU!==null)hour=lerp(hour,hourU,inS);
   if(inS>.99&&hourU===null&&document.activeElement!==hourEl)hourEl.value=hour;
   hourNow=hour;hourText(hour);
@@ -586,8 +869,9 @@ function frame(dt,time){
   const st=document.documentElement.style;st.setProperty('--top',css(S[1]));st.setProperty('--mid',css(S[2]));st.setProperty('--hor',css(S[3]));
   const indoor=ss(5.9,6.02,t)*(1-ss(6.7,6.8,t));
   const L=d.clone();L.y=Math.max(L.y,.12);if(hour>20)L.lerp(new V3(-.55,.62,.55),ss(20,20.6,hour));L.normalize();
-  sun.position.copy(L).multiplyScalar(22).add(sun.target.position);sun.color.copy(S[4]);sun.intensity=S[5]*lerp(1,2.1,indoor)*(hour>19&&hour<21?.25+.75*Math.abs(hour-20):1);
-  hemi.color.copy(S[6]);hemi.intensity=S[7]*lerp(lerp(2.1,1.5,ss(7,10,hour)),.95,indoor);
+  const aw=altS>0;if(aw!==wideS){wideS=aw;const c=sun.shadow.camera;c.left=c.bottom=aw?-8:-5.5;c.right=c.top=aw?8:5.5;c.updateProjectionMatrix();dirty=true}
+  sun.target.position.set(aw?4.6:0,1.2,aw?-1.2:0);sun.position.copy(L).multiplyScalar(22).add(sun.target.position);sun.color.copy(S[4]);sun.intensity=S[5]*lerp(1,2.1,indoor)*(hour>19&&hour<21?.25+.75*Math.abs(hour-20):1);
+  hemi.color.copy(S[6]);hemi.intensity=S[7]*lerp(lerp(2.1,1.5,ss(7,10,hour)),lerp(.95,1.9,teaS),indoor);
   fire.intensity=(night*15+ss(18.4,20,hour)*5)*(1+.08*Math.sin(time*7)+.05*Math.sin(time*13.3));
   wallM.emissiveIntensity=night*.17+indoor*.05;roofM.emissiveIntensity=night*.12+indoor*.05;
   scene.fog.color.copy(S[3]);groundM.color.copy(S[8]);grassM.color.copy(S[9]);
@@ -596,7 +880,17 @@ function frame(dt,time){
   const bd=L.clone();beam.quaternion.setFromUnitVectors(UP,bd);beam.scale.set(1,Math.min(7,(TOP)/Math.max(.2,bd.y)),1);
   beamM.uniforms.uA.value=indoor*.3*(1-ss(18,19.5,hour));beamM.uniforms.uC.value.copy(S[4]);dustM.uniforms.uD.value.copy(bd);beam.visible=indoor>.01;
 
-  /* Жизнь вокруг: облака, птицы, дым, огонь */
+  mountM.uniforms.uL.value.copy(L);mountM.uniforms.uS.value.copy(S[4]);mountM.uniforms.uA.value.copy(S[6]);mountM.uniforms.uG.value.copy(S[8]);mountM.uniforms.uH.value.copy(S[2]).lerp(S[3],lerp(.35,.2,night));mountM.uniforms.uK.value=S[5]*lerp(.36,.2,night);
+
+  /* Жизнь вокруг: табун, качели, бесік, чай */
+  horses.visible=blobs.visible=indoor<.99;if(horses.visible)herd(reduced?0:time);blobM.opacity=lerp(.4,.85,ss(7,10,hour)*(1-ss(17,19.5,hour)));horseM.color.setScalar(lerp(1,.75,night));
+  for(let i=0;i<4;i++){const h=dt/4;swV+=(-9.81/ROPE*Math.sin(swA)-.05*swV)*h;swA+=swV*h;rkV+=(-14*rkA-.55*rkV)*h;rkA+=rkV*h}
+  if(!reduced&&Math.abs(swA)<.04&&Math.abs(swV)<.06)swV+=.012;swing.rotation.x=swA;
+  rock.rotation.x=rkA;rock.position.z=rkA*.62;                  // полозья катятся, а не скользят
+  const rocking=Math.abs(rkA)+Math.abs(rkV)>.004;if(altS>.05||(indoor>.5&&(rocking||pour>=0)))dirty=true;
+  if(inner.visible){for(const g of props)g.visible=t>5.3;if(tea.visible)serve(dt,reduced?0:time)}
+
+  /* Облака, птицы, дым, огонь */
   const day=1-ss(19,21,hour),tm=reduced?0:time;
   clouds.forEach(({c,a,y,o},i)=>{const b=a+tm*.0016+t*.035;c.position.set(Math.sin(b)*115,y,-Math.cos(b)*115);c.material.color.set('#ffffff').lerp(S[3],lerp(.12,.55,1-ss(7,11,hour)+ss(15,19,hour))).lerp(S[1],ss(19,21,hour)*.8);c.material.opacity=o*lerp(.16,.92,day)});
   birds.forEach(({g,w,r,y,v,o})=>{const a=o+tm*v,q=Math.sign(v);g.visible=hour<20.3&&indoor<.5;g.position.set(Math.sin(a)*r,y+Math.sin(tm*.3+o)*.5,Math.cos(a)*r-3);g.rotation.set(0,a+q*Math.PI/2,0);g.rotateZ(-q*.32);
@@ -610,14 +904,14 @@ function frame(dt,time){
   /* Камера */
   cx=lerp(cx,px,1-Math.exp(-dt*3));cy=lerp(cy,py,1-Math.exp(-dt*3));
   if(!drag){yaw+=yawV*dt;yawV*=Math.exp(-dt*2.6);yaw*=Math.exp(-dt*.25*(1-indoor)-(indoor*3*dt))}
-  const C=key(CAM,t,(a,b,k)=>({p:a[1].map((v,i)=>lerp(v,b[1][i],k)),l:a[2].map((v,i)=>lerp(v,b[2][i],k)),s:lerp(a[3],b[3],k),f:lerp(a[4],b[4],k)}));
+  const C=key(CAM,rt,(a,b,k)=>({p:a[1].map((v,i)=>lerp(v,b[1][i],k)),l:a[2].map((v,i)=>lerp(v,b[2][i],k)),s:lerp(a[3],b[3],k),f:lerp(a[4],b[4],k)}));
   const look=new V3(...C.l),pos=new V3(...C.p).sub(look);
   pos.applyAxisAngle(UP,yaw*(1-indoor)+cx*.05);pos.y+=cy*.12*(1-indoor)+intro0.k*2.2;pos.z+=intro0.k*7;pos.add(look);pos.y=Math.max(.35,pos.y);
   const asp=W/H,wide=clamp((mobile?1.12:1.8)/asp,1,1.95);
   cam.aspect=asp;cam.fov=2*Math.atan(Math.tan(C.f*Math.PI/360)*lerp(wide,Math.min(wide,1.15),indoor))*180/Math.PI;
   const intro=ss(.55,1,t);
-  look.x-=L.x*1.5*indoor;cam.position.copy(pos);cam.lookAt(look);
-  if(mobile)cam.setViewOffset(W,H,0,-H*lerp(lerp(.1,.2,intro),.04,indoor),W,H);else cam.setViewOffset(W,H,-W*C.s,0,W,H);
+  look.x-=L.x*1.5*indoor*(1-teaS)*(1-ss(7.5,7.6,rt));cam.position.copy(pos);cam.lookAt(look);
+  if(mobile)cam.setViewOffset(W,H,0,-H*lerp(lerp(.1,.2,intro),lerp(.04,.2,teaS),indoor),W,H);else cam.setViewOffset(W,H,-W*C.s,0,W,H);
   cam.updateProjectionMatrix();cam.updateMatrixWorld();
   const f=new V3;cam.getWorldDirection(f);f.y=0;f.normalize().multiplyScalar(120).add(cam.position);f.y=cam.position.y;f.project(cam);
   st.setProperty('--hz',clamp((1-f.y)/2*100,30,160).toFixed(2)+'%');
@@ -628,33 +922,39 @@ function frame(dt,time){
   /* Текст секций и слово в небе */
   const y=scrollY;pins.forEach((el,i)=>{const enter=(tops[i][0]-y)/H,leave=(y+H-tops[i][0]-tops[i][1])/H;
     const o=(i?1-ss(.05,.5,enter):1)*(i<pins.length-1?1-ss(.02,.4,leave):1);el.style.opacity=o.toFixed(3);el.style.visibility=o<.01?'hidden':'visible'});
-  let so=0,si=0;pins.forEach((el,i)=>{if(i&&+el.style.opacity>so){so=+el.style.opacity;si=i}});shade.style.opacity=so*[0,.95,.9,.6,.8,.75,.8,.35][si];shade.className=si===2||si===4?'r':'';
+  let so=0,si=0;pins.forEach((el,i)=>{if(i&&+el.style.opacity>so){so=+el.style.opacity;si=i}});shade.style.opacity=so*[0,.95,.9,.6,.8,.75,.8,.8,.75,.35][si];shade.className=si===2||si===4||si===7?'r':'';
   const w=1-ss(.3,.75,t);word.style.opacity=w;word.style.visibility=w<.01?'hidden':'visible';word.style.transform=`translate3d(0,${(ss(.1,.8,t)*-14).toFixed(2)}vh,0)`;
   $('#dial').style.opacity=t>.55?1:0;$('#dot').setAttribute('transform',`rotate(${((hour-12)*15).toFixed(1)})`);
 }
-let lastS=-9,lastH=-9;
+let lastS=-9,lastH=-9,wideS=false;
 
 /* ───────── Управление ───────── */
 const hourEl=$('#hour'),openEl=$('#open'),word=$('#word'),shade=$('#shade');
-const en=()=>document.documentElement.lang==='en',num=(v,n)=>v.toFixed(n).replace('.',en()?'.':',');
+const pick=(ru,en,kk)=>({ru,en,kk})[document.documentElement.lang],num=(v,n)=>v.toFixed(n).replace('.',pick(',','.',','));
 const hm=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.floor(h%1*60/5)*5).padStart(2,'0');
 let hShown='';
-function hourText(h){const s=hm(h);if(s===hShown)return;hShown=s;$('#clock').textContent=s;$('#hourOut').textContent=en()?`${s} solar time`:`${s} по солнцу`;hourEl.setAttribute('aria-valuetext',s)}
+function hourText(h){const s=hm(h);if(s===hShown)return;hShown=s;$('#clock').textContent=s;$('#hourOut').textContent=pick(`${s} по солнцу`,`${s} solar time`,`Күн бойынша ${s}`);hourEl.setAttribute('aria-valuetext',s)}
 function openText(){const w=lerp(FOLD,cellW,openEl.value/100),h=Math.sqrt(SLAT*SLAT-w*w);
-  const s=en()?`One section in this model: ${num(w*N,2)} m wide, ${num(h*K,2)} m high`:`Одно звено в модели: ширина ${num(w*N,2)} м, высота ${num(h*K,2)} м`;$('#openOut').textContent=s;openEl.setAttribute('aria-valuetext',s)}
+  const a=num(w*N,2),b=num(h*K,2),s=pick(`Одно звено в модели: ширина ${a} м, высота ${b} м`,`One section in this model: ${a} m wide, ${b} m high`,`Модельдегі бір қанат: ені ${a} м, биіктігі ${b} м`);
+  const p=num(PERIOD,1);$('#period').textContent=pick(`Туда и обратно за ${p} секунды. Время почти не зависит от силы толчка, только от длины верёвок: как у маятника.`,`There and back in ${p} seconds. The time hardly depends on how hard you push, only on the length of the ropes, like a pendulum.`,`Барып-қайтуы ${p} секунд. Бұл уақыт итеру күшіне емес, маятник сияқты арқанның ұзындығына байланысты.`);$('#openOut').textContent=s;openEl.setAttribute('aria-valuetext',s)}
 openEl.oninput=()=>{openU=openEl.value/100;openText()};hourEl.oninput=()=>{hourU=+hourEl.value};
 addEventListener('langchange2',()=>{hShown='';openText()});openText();
 
 let drag=null;
 const ray=new THREE.Raycaster(),nd=new THREE.Vector2();
-const overDom=e=>{if(Tc<6||Tc>6.7||e.target.closest('a,button,input,label'))return null;nd.set(e.clientX/W*2-1,1-e.clientY/H*2);ray.setFromCamera(nd,cam);return ray.intersectObject(hitDom)[0]||null};
+/* Что можно нажать прямо в сцене и в каких пределах R */
+const strum=h=>{const y=clamp((h.uv?.y??.5)),n=[0,3,5,8,10,12,15][Math.min(6,y*7|0)];pluck(semi(n+5),0,1,.5);pluck(D3,.012,0,.32)};
+const HITS=[[hitDom,strum,6,7.66],[hitBesik,lull,6,7.66],[hitTea,pourTea,6.1,7.66],[hitCup,pourTea,6.1,7.66],[hitSwing,push,8,8.95]];
+const over=e=>{if(e.target.closest('a,button,input,label'))return null;const on=HITS.filter(h=>Tc>h[2]&&Tc<h[3]);if(!on.length)return null;nd.set(e.clientX/W*2-1,1-e.clientY/H*2);ray.setFromCamera(nd,cam);
+  const h=ray.intersectObjects(on.map(o=>o[0]),false)[0];return h?[on.find(o=>o[0]===h.object)[1],h]:null};
 let downAt=null;
-addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>8)return;const h=overDom(e);if(h){const y=clamp((h.uv?.y??.5)),n=[0,3,5,8,10,12,15][Math.min(6,y*7|0)];pluck(semi(n+5),0,1,.5);pluck(D3,.012,0,.32)}});
+addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>8)return;const h=over(e);if(h)h[0](h[1])});
+$('#pour').onclick=pourTea;$('#push').onclick=push;
 $('#play').onclick=tune;
 addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY];if(e.target.closest('a,button,input,label'))return;drag={x:e.clientX,t:performance.now()};yawV=0});
 addEventListener('pointermove',e=>{px=e.clientX/W*2-1;py=e.clientY/H*2-1;
   if(drag){const dx=e.clientX-drag.x,n=performance.now();yaw-=dx*.006;yawV=-dx*.006/Math.max(.008,(n-drag.t)/1000);drag={x:e.clientX,t:n}}
-  if(e.pointerType==='mouse')document.documentElement.style.cursor=overDom(e)?'pointer':'';
+  if(e.pointerType==='mouse')document.documentElement.style.cursor=over(e)?'pointer':'';
   if(e.pointerType==='mouse'&&Tc<.6)letters.forEach(l=>{const r=l.r||(l.r=l.el.getBoundingClientRect()),d=Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2),k=ss(W*.22,0,d);
     if(Math.abs(k-l.k)>.01){l.k=k;l.to(k)}})});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{drag=null;yawV=clamp(yawV,-3,3)});
@@ -670,10 +970,10 @@ if(!reduced){lenis=new Lenis({autoRaf:false,lerp:.09});gsap.ticker.lagSmoothing(
   gsap.from(letters.map(l=>l.el),{yPercent:70,opacity:0,duration:1.1,ease:'power4.out',stagger:.05,clearProps:'transform,opacity'});}
 const go=(y,d)=>lenis?lenis.scrollTo(y,{duration:d,easing:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}):scrollTo(0,y);
 $('#undo').onclick=()=>go(tops[1][0]+H*.35,3.4);$('#again').onclick=()=>go(0,4.5);
-const spot=i=>tops[i][0]+(tops[i][1]-H)*(i===6?.7:i?.92:0);
+const spot=i=>tops[i][0]+(tops[i][1]-H)*([,,,,,,.7,.75,.8][i]??(i?.92:0));
 $$('header a').forEach(a=>a.onclick=e=>{e.preventDefault();const i=secs.findIndex(s=>'#'+s.id===a.getAttribute('href'));go(spot(i),2.4)});
 const navs=$$('header nav a');let cur='';
-addEventListener('scroll',()=>{const id='#'+secs[Math.min(7,Math.floor(target()+.12))].id;if(id!==cur){cur=id;navs.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}},{passive:true});
+addEventListener('scroll',()=>{const id='#'+secs[Math.min(secs.length-1,Math.floor(target()+.12))].id;if(id!==cur){cur=id;navs.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}},{passive:true});
 addEventListener('resize',()=>{size();letters.forEach(l=>l.r=null)});
 $('#stage').addEventListener('webglcontextrestored',()=>{dirty=true;kerKey='';uyKey=-1});
 size();document.fonts?.ready.then(size);
@@ -683,7 +983,7 @@ let last=0,slow=0,cnt=0;
 gsap.ticker.add(time=>{lenis?.raf(time*1000);if(document.hidden||window.__hold)return;const dt=Math.min(.05,time-last||.016),raw=time-last;last=time;
   frame(dt,time);
   if(raw<.3){slow+=raw;if(++cnt===50){if(slow/50>.024&&dpr>.9){dpr=Math.max(.85,dpr*.82);renderer.setPixelRatio(dpr);size()}slow=cnt=0}}});
-window.__yurt={at(T,time=3){const i=Math.min(7,Math.floor(T));lenis?.stop();scrollTo(0,tops[i][0]+(T-i)*tops[i][1]);first=true;openC=openU;frame(.016,time)}};
+window.__yurt={at(T,time=3){const i=Math.min(secs.length-1,Math.floor(T));lenis?.stop();scrollTo(0,tops[i][0]+(T-i)*tops[i][1]);first=true;openC=openU;frame(.016,time)}};
 </script>
 </body>
 </html>

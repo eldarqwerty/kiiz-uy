@@ -4,21 +4,25 @@ A Kazakh yurt, taken apart and put back together as you scroll: **[eldarqwerty.g
 
 [На русском](README.ru.md)
 
-![The yurt folds into a stack of parts, then the lattice opens, the ring goes up, the poles and the felt follow, and night falls](docs/preview.webp)
+![The yurt folds into a stack of parts, then the lattice opens, the ring goes up, the poles and the felt follow, tea is served inside, and night falls by the swing](docs/preview.webp)
 
-A yurt is usually shown as a symbol. This site shows it as a mechanism: a house without nails that a family could put up in an hour or two. One scroll through the page is one day on the steppe, from 06:00 to 22:00.
+A yurt is usually shown as a symbol. This site shows it as a mechanism: a house without nails that a family could put up in an hour or two. One scroll through the page is one day on the steppe, from 06:00 to 22:00. The text is in Kazakh, Russian and English.
 
 ## What to try
 
 - **Pull the lattice.** The slider opens and closes the wall. The numbers under it come from the same formula that moves the model.
 - **Move the sun.** Inside the yurt, light falls through the roof ring and travels across the wall, the way people used to tell the time.
 - **Play the dombyra.** It leans against the wall. Click the strings or press the button.
+- **Pour tea.** Press the button or click the samovar: the bowl slides under the tap, fills halfway and comes back.
+- **Rock the besik.** The cradle stands to the right of the dombyra.
+- **Push the swing.** The altybaqan outside is a real pendulum.
 - **Scroll back up.** Everything comes apart in reverse order.
 
 | | |
 |---|---|
 | ![The lattice wall and the door](docs/lattice.jpg) | ![Sixty roof poles rising around the ring](docs/poles.jpg) |
-| ![Sunlight falling through the roof ring onto the carpet](docs/inside.jpg) | ![The yurt at night, lit by a fire](docs/night.jpg) |
+| ![Sunlight falling through the roof ring onto the carpet](docs/inside.jpg) | ![A low table with a samovar, a saddle and a wolf skin behind it](docs/tea.jpg) |
+| ![A six-pole swing at sunset, horses and mountains behind it](docs/altybaqan.jpg) | ![The yurt at night, lit by a fire](docs/night.jpg) |
 
 ## How it works
 
@@ -35,9 +39,17 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **The sun is where it should be.** Its height and direction are calculated for 48.6° N, the latitude of Ulytau, on a summer day. The patch of light inside is not painted: it is the actual shadow of the roof ring.
 
+**The horses are a formula.** A horse is about thirty rounded capsules blended into one distance function. When the page loads, the function is turned into a mesh (surface nets). Walking and grazing are bends in the vertex shader, so the whole herd is one draw call.
+
+**The swing keeps its own time.** Its period is `2π√(L/g)`: with 2.5 m ropes that is 3.2 seconds, however hard you push, as long as the swing is not too wide.
+
+**The wolf skin is made of layers.** Sixteen copies of one sheet, each keeping fewer hairs than the one below.
+
 **Everything is generated in code.** There are no 3D files, photos or sound recordings here. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
 
-**It lowers its own resolution when a device is slow.** On the one laptop where it was measured, it held 60 fps at 3360 × 1744.
+**It lowers its own resolution when a device is slow.** The version before the herd, the mountains and the tea held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws about 1.6 times more triangles at its heaviest and has not been measured on a real phone yet.
+
+**It still reads without 3D.** If WebGL or the CDN is unavailable, the page shows the full text without the scene.
 
 ## Run it
 
@@ -58,6 +70,8 @@ Built with [Three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](ht
 - The dimensions describe a typical six-section yurt. They were not measured from a specific one.
 - Real lattice sections have shorter slats at the edges and leather knots at the joints.
 - The felt is unrolled by a shader. Ropes and ties are not modelled.
+- The mountains are not a map of Ulytau, only granite ridges of a similar character.
+- The altybaqan has one seat. A real one often had several rope loops, so that two people could swing facing each other.
 
 ## Sources
 
