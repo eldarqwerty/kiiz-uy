@@ -21,8 +21,8 @@ A yurt is usually shown as a symbol. This site shows it as a mechanism: a house 
 | | |
 |---|---|
 | ![The lattice wall and the door](docs/lattice.jpg) | ![Sixty roof poles rising around the ring](docs/poles.jpg) |
-| ![Sunlight falling through the roof ring onto the carpet](docs/inside.jpg) | ![A low table with a samovar, a saddle and a wolf skin behind it](docs/tea.jpg) |
-| ![A six-pole swing at sunset, horses and mountains behind it](docs/altybaqan.jpg) | ![The yurt at night, lit by a fire](docs/night.jpg) |
+| ![Sunlight falling through the roof ring onto the carpet](docs/inside.jpg) | ![A family drinking tea around a low table with a samovar](docs/tea.jpg) |
+| ![A six-pole swing at sunset, a horse beside it and snowy mountains behind](docs/altybaqan.jpg) | ![The yurt at night, lit by a fire](docs/night.jpg) |
 
 ## How it works
 
@@ -39,7 +39,9 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **The sun is where it should be.** Its height and direction are calculated for 48.6° N, the latitude of Ulytau, on a summer day. The patch of light inside is not painted: it is the actual shadow of the roof ring.
 
-**The horses are a formula.** A horse is about thirty rounded capsules blended into one distance function. When the page loads, the function is turned into a mesh (surface nets). Walking and grazing are bends in the vertex shader, so the whole herd is one draw call.
+**The horses and the family are formulas.** A horse is about forty rounded capsules blended into one distance function, which is turned into a mesh when the page loads (surface nets). Eyes, manes and tails are added strand by strand. Walking and grazing are bends in the vertex shader, so the herd takes two draw calls. People are sculpted the same way, one by one, after the page has opened.
+
+**The mountains are baked once.** The relief is a ridged noise function. The graphics card computes its fine detail a single time and stores it as a normal map, so rock and snow stay cheap to draw.
 
 **The swing keeps its own time.** Its period is `2π√(L/g)`: with 2.5 m ropes that is 3.2 seconds, however hard you push, as long as the swing is not too wide.
 
@@ -47,7 +49,7 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **Everything is generated in code.** There are no 3D files, photos or sound recordings here. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
 
-**It lowers its own resolution when a device is slow.** The version before the herd, the mountains and the tea held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws about 1.6 times more triangles at its heaviest and has not been measured on a real phone yet.
+**It lowers its own resolution when a device is slow.** The version before the herd, the mountains and the tea held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws about twice as many triangles and has not been measured on a real phone yet.
 
 **It still reads without 3D.** If WebGL or the CDN is unavailable, the page shows the full text without the scene.
 
@@ -70,7 +72,7 @@ Built with [Three.js](https://threejs.org), [GSAP](https://gsap.com), [Lenis](ht
 - The dimensions describe a typical six-section yurt. They were not measured from a specific one.
 - Real lattice sections have shorter slats at the edges and leather knots at the joints.
 - The felt is unrolled by a shader. Ropes and ties are not modelled.
-- The mountains are not a map of Ulytau, only granite ridges of a similar character.
+- The mountains are a collective image: snowy peaks like these stand in the Altai and the Alatau, not in Ulytau, whose latitude the sun uses.
 - The altybaqan has one seat. A real one often had several rope loops, so that two people could swing facing each other.
 
 ## Sources

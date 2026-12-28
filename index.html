@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Киіз үй</title>
-<meta name="claude:search" content="An interactive 3D scroll story about the Kazakh yurt as a folding mechanism. Scrolling takes a yurt apart and rebuilds it piece by piece on the steppe while one day passes from dawn to starry night; sliders stretch the lattice wall and move the sun inside; tea is poured, a cradle rocks, an altybaqan swing swings. Deep blue sky, red wood, white felt. Kazakh, Russian and English.">
+<meta name="claude:search" content="An interactive 3D scroll story about the Kazakh yurt as a folding mechanism. Scrolling takes a yurt apart and rebuilds it piece by piece on the steppe while one day passes from dawn to starry night; sliders stretch the lattice wall and move the sun inside; a family drinks tea, a cradle rocks, an altybaqan swing swings. Deep blue sky, red wood, white felt. Kazakh, Russian and English.">
 <meta name="description" content="Дом, который складывается: юрта собирается из деталей, пока над степью проходит один день.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Киіз үй">
@@ -151,7 +151,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <section id="tea" style="height:260vh"><div class="pin right"><div class="txt">
   <h2 data-i="h8">Гостя сначала поят чаем</h2>
   <p data-i="p8">Самовар кипит, на дастархане баурсаки, құрт и мёд. Пиалу наливают не до краёв: чай не успевает остыть, а хозяйка чаще подливает и дольше разговаривает с гостем.</p>
-  <p data-i="p8b">Позади седло и волчья шкура, у другой стены бесік, колыбель. Его можно качнуть.</p>
+  <p data-i="p8b">Старших сажают на төр, почётное место напротив входа. Чай разливает мама, а малыш спит в бесіке: его можно покачать.</p>
   <button class="btn" id="pour" data-i="pour">Налить чай</button>
 </div></div></section>
 
@@ -208,7 +208,7 @@ no3d:'The 3D scene did not load: the CDN is unreachable or the browser does not 
 n7:'Tea',
 h8:'A guest is given tea first',
 p8:'The samovar is boiling, and there are baursaks, qurt and honey on the table. A bowl is never filled to the brim: the tea stays hot, and the hostess pours more often and talks with the guest longer.',
-p8b:'Behind it are a saddle and a wolf skin, and by the other wall a besik, the cradle. You can rock it.',
+p8b:'The elders sit at the tör, the place of honour facing the door. The mother pours, and the baby sleeps in the besik, a cradle you can rock.',
 pour:'Pour tea',
 h9:'In the evening everyone goes to the altybaqan',
 p9:'Alty baqan means “six poles”. They are tied in threes, a crossbar goes on top and a swing hangs from it. Young people met here to swing and sing until night.',
@@ -244,7 +244,7 @@ no3d:'Үшөлшемді көрініс жүктелмеді: CDN-мен бай�
 n7:'Шай',
 h8:'Қонаққа алдымен шай береді',
 p8:'Самауыр қайнап тұр, дастарқанда бауырсақ, құрт пен бал бар. Кесені толтырып құймайды: шай суымайды, ал үй иесі жиі құйып, қонақпен ұзағырақ әңгімелеседі.',
-p8b:'Артында ер мен қасқыр терісі, арғы қабырға жанында бесік тұр. Оны тербетуге болады.',
+p8b:'Үлкендер төрде, есікке қарсы отырады. Шайды анасы құяды, ал сәби бесікте ұйықтап жатыр: оны тербетуге болады.',
 pour:'Шай құю',
 h9:'Кешке бәрі алтыбақанға барады',
 p9:'Алтыбақан «алты бақан» деген сөз. Оларды үш-үштен байлап, үстіне көлденең ағаш салып, әткеншек іледі. Жастар осында жиналып, түнге дейін тербеліп, ән айтқан.',
@@ -526,82 +526,131 @@ const fluffM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniform
 {const n=small?120:320,v=[],s=[];for(let i=0;i<n;i++){v.push(rnd()*22-11,.25+rnd()*rnd()*3.6,rnd()*17-5);s.push(rnd())}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('s',new THREE.Float32BufferAttribute(s,1));const o=new THREE.Points(g,fluffM);o.frustumCulled=false;scene.add(o)}
 
-/* ───────── Горы: гранитные гряды, как в Улытау, без снега ───────── */
-const hash2=(x,y)=>{const v=Math.sin(x*127.1+y*311.7)*43758.5453;return v-Math.floor(v)};
-const noise2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);
-  return lerp(lerp(hash2(i,j),hash2(i+1,j),u),lerp(hash2(i,j+1),hash2(i+1,j+1),u),v)};
-const ridged=(x,y)=>{let s=0,a=.55,f=1,p=1;for(let i=0;i<5;i++){const n=1-Math.abs(noise2(x*f+i*17,y*f+i*9)*2-1);s+=n*n*a*p;p=clamp(n*1.3);a*=.5;f*=2.07}return s};
-const mountM=new THREE.ShaderMaterial({uniforms:{uL:{value:new V3(0,1,0)},uS:{value:new Color()},uA:{value:new Color()},uG:{value:new Color()},uH:{value:new Color()},uK:{value:1}},
-  vertexShader:'varying vec3 n,p;void main(){n=normal;p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec3 n,p;uniform vec3 uL,uS,uA,uG,uH;uniform float uK;void main(){vec3 N=normalize(n);
-    float steep=smoothstep(.93,.68,N.y);vec3 c=mix(uG*.55,vec3(.42,.31,.29),clamp(steep+smoothstep(5.,13.,p.y)*.5,0.,1.));
-    vec3 l=uA*(.42+.3*N.y)+uS*max(0.,dot(N,uL))*uK;float haze=clamp(.36+smoothstep(8.,-1.,p.y)*.42+smoothstep(62.,130.,length(p.xz))*.14,0.,.9);
+/* ───────── Горы: рельеф считается один раз на видеокарте, в карту нормалей ───────── */
+const RN=new Uint8Array(65536);for(let i=0;i<65536;i++)RN[i]=rnd()*256;
+const noise2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*f*(f*(f*6-15)+10),v=g*g*g*(g*(g*6-15)+10),r=(a,b)=>RN[(a&255)+(b&255)*256]/255;
+  return lerp(lerp(r(i,j),r(i+1,j),u),lerp(r(i,j+1),r(i+1,j+1),u),v)};
+const R0=58,R1=140,PEAK=small?21:23;
+const heightM=(X,Z,oct)=>{const a=Math.atan2(X,Z),q=(Math.hypot(X,Z)-R0)/(R1-R0),env=.62+.2*Math.sin(a*2+2.2)+.14*Math.sin(a*5+3.4)+.08*Math.sin(a*9+1);
+  const rise=ss(0,.6,q)*(1-ss(.78,1,q)*.6),x=X*.034+31+.55*noise2(X*.05+9,Z*.05+3),y=Z*.034+47+.55*noise2(X*.05+70,Z*.05+41);
+  let s=0,A=.6,f=1,w=1;for(let i=0;i<oct;i++){let n=1-Math.abs(noise2(x*f+i*17,y*f+i*9)*2-1);n*=n*w;w=clamp(.22+n*1.7);s+=n*A;A*=.5;f*=2.13}
+  return -2.5+rise*(2.5+env*PEAK)*(.2+s)};
+const mountT=new THREE.WebGLRenderTarget(small?2048:4096,small?320:640,{depthBuffer:false,generateMipmaps:false});mountT.texture.wrapS=THREE.RepeatWrapping;
+const bakeM=()=>{const nt=new THREE.DataTexture(RN,256,256,THREE.RedFormat);nt.needsUpdate=true;
+  const m=new THREE.ShaderMaterial({uniforms:{uN:{value:nt}},vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
+   fragmentShader:`precision highp float;varying vec2 v;uniform sampler2D uN;
+    float r(ivec2 p){return texelFetch(uN,p&255,0).r;}
+    float n2(vec2 p){ivec2 i=ivec2(floor(p));vec2 f=fract(p),u=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(r(i),r(i+ivec2(1,0)),u.x),mix(r(i+ivec2(0,1)),r(i+ivec2(1,1)),u.x),u.y);}
+    float H(vec2 P,int oct){float a=atan(P.x,P.y),q=(length(P)-${R0}.)/${R1-R0}.,env=.62+.2*sin(a*2.+2.2)+.14*sin(a*5.+3.4)+.08*sin(a*9.+1.);
+     float rise=smoothstep(0.,.6,q)*(1.-smoothstep(.78,1.,q)*.6);vec2 x=P*.034+vec2(31.,47.)+.55*vec2(n2(P*.05+vec2(9.,3.)),n2(P*.05+vec2(70.,41.)));
+     float s=0.,A=.6,f=1.,w=1.;for(int i=0;i<oct;i++){float n=1.-abs(n2(x*f+vec2(17.,9.)*float(i))*2.-1.);n*=n*w;w=clamp(.22+n*1.7,0.,1.);s+=n*A;A*=.5;f*=2.13;}
+     return -2.5+rise*(2.5+env*${PEAK}.)*(.2+s);}
+    void main(){float a=(v.x-.5)*6.2831853,q=${R0}.+v.y*${R1-R0}.;vec2 P=vec2(sin(a),cos(a))*q;float e=.12,h=H(P,8);
+     vec3 n=normalize(vec3(h-H(P+vec2(e,0.),8),e,h-H(P+vec2(0.,e),8)));gl_FragColor=vec4(n*.5+.5,clamp((h-H(P,3))*.22+.5,0.,1.));}`});
+  const s=new THREE.Scene();s.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),m));renderer.setRenderTarget(mountT);renderer.render(s,new THREE.Camera());renderer.setRenderTarget(null);m.dispose();nt.dispose()};
+bakeM();
+const mountM=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{uT:{value:mountT.texture},uL:{value:new V3(0,1,0)},uS:{value:new Color()},uA:{value:new Color()},uG:{value:new Color()},uH:{value:new Color()},uK:{value:1}},
+  vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:`varying vec3 p;uniform sampler2D uT;uniform vec3 uL,uS,uA,uG,uH;uniform float uK;void main(){
+    vec4 t=texture2D(uT,vec2(atan(p.x,p.z)/6.2831853+.5,(length(p.xz)-${R0}.)/${R1-R0}.));vec3 N=normalize(t.xyz*2.-1.);float cav=t.a;
+    vec3 rock=mix(vec3(.17,.155,.16),vec3(.36,.31,.29),smoothstep(.3,.72,cav));
+    vec3 low=mix(uG*.42,vec3(.045,.085,.05),smoothstep(.52,.4,cav)*smoothstep(7.,3.,p.y));       // ельники в ложбинах
+    float bare=smoothstep(.86,.62,N.y);vec3 c=mix(low,rock,clamp(bare+smoothstep(4.,8.5,p.y),0.,1.));
+    float snow=smoothstep(8.,12.5,p.y+(cav-.5)*3.)*smoothstep(.42,.7,N.y+.12*smoothstep(12.,19.,p.y));c=mix(c,vec3(.78,.82,.9),snow);
+    float sunl=max(0.,dot(N,uL));vec3 l=uA*(.3+.32*N.y)*smoothstep(.1,.62,cav+.12)+uS*sunl*uK;
+    float haze=clamp(.1+smoothstep(7.,-2.,p.y)*.6+smoothstep(70.,140.,length(p.xz))*.14,0.,.92);
     gl_FragColor=vec4(mix(c*l,uH,haze),1.);
     #include <colorspace_fragment>
   }`});
-{const A=small?260:480,B=small?26:46,v=[],ix=[];
- for(let j=0;j<=B;j++)for(let i=0;i<=A;i++){const a=i/A*Math.PI*2,q=j/B,r=60+q*68,X=Math.sin(a)*r,Z=Math.cos(a)*r;
-   const env=.5+.32*Math.sin(a*2+2.9)+.18*Math.sin(a*5+.6),rise=ss(0,.62,q)*(1-ss(.8,1,q)*.55);
-   v.push(X,-2.5+rise*(3+env*13)*(.35+.85*Math.pow(ridged(X*.03+40,Z*.03+40),.8)),Z);
+{const A=small?420:840,B=small?30:48,v=[],ix=[];
+ for(let j=0;j<=B;j++)for(let i=0;i<=A;i++){const a=(i/A-.5)*Math.PI*2,r=R0+j/B*(R1-R0),X=Math.sin(a)*r,Z=Math.cos(a)*r;v.push(X,heightM(X,Z,small?5:6),Z);
    if(i<A&&j<B){const k=j*(A+1)+i;ix.push(k,k+1,k+A+1,k+1,k+A+2,k+A+1)}}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();
- const nr=g.attributes.normal;for(let i=0;i<nr.count;i++)if(nr.getY(i)<0)nr.setXYZ(i,-nr.getX(i),-nr.getY(i),-nr.getZ(i));
- mountM.side=THREE.DoubleSide;const o=new THREE.Mesh(g,mountM);o.renderOrder=-4;scene.add(o)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);const o=new THREE.Mesh(g,mountM);o.renderOrder=-4;o.frustumCulled=false;scene.add(o)}
 
-/* ───────── Лошади: тело задано формулой расстояния и превращено в сетку при загрузке ───────── */
-const HORSE=[ // ax,ay,az, bx,by,bz, радиус a, радиус b, тон, сглаживание
- [-.52,1.03,0,.4,1.0,0,.285,.27,1,.12],[-.1,.93,0,.12,.92,0,.28,.28,.94,.12],[-.6,1.09,0,-.5,1.1,0,.27,.26,1,.12],[.5,1.0,0,.58,1.04,0,.235,.2,1,.12],[.3,1.24,0,.44,1.27,0,.12,.13,1,.12],
- [.55,1.14,0,.98,1.62,0,.2,.105,1,.12],[1.0,1.65,0,1.32,1.33,0,.105,.058,1,.05],[1.03,1.56,0,1.13,1.48,0,.088,.07,1,.05],[1.31,1.335,0,1.345,1.3,0,.062,.05,.5,.03],
- ...[-1,1].flatMap(s=>[[.98,1.73,s*.045,1.0,1.85,s*.06,.03,.01,.8,.02],
-  [.47,.92,s*.13,.49,.52,s*.125,.115,.056,1,.07],[.49,.52,s*.125,.485,.13,s*.125,.05,.034,.45,.03],[.485,.12,s*.125,.52,.035,s*.125,.04,.056,.14,.02],
-  [-.6,.98,s*.13,-.52,.64,s*.13,.175,.09,1,.08],[-.52,.64,s*.13,-.72,.47,s*.125,.08,.05,.9,.04],[-.72,.47,s*.125,-.68,.13,s*.125,.046,.035,.45,.03],[-.68,.12,s*.125,-.645,.035,s*.125,.04,.056,.14,.02]]),
- [-.84,1.17,0,-1.0,.95,0,.04,.07,.16,.03],[-1.0,.95,0,-.99,.42,0,.075,.025,.12,.03],
- [.5,1.34,.0,.9,1.73,.0,.055,.05,.13,.02],[.55,1.27,.075,.88,1.6,.075,.07,.045,.13,.02],[.97,1.77,0,1.1,1.62,0,.035,.02,.13,.02]];
-const horseD=(x,y,z)=>{let d=9,best=9,tone=1;for(let i=0;i<HORSE.length;i++){const c=HORSE[i],X=c[3]-c[0],Y=c[4]-c[1],Z=c[5]-c[2],px=x-c[0],py=y-c[1],pz=z-c[2];
-   const h=clamp((px*X+py*Y+pz*Z)/(X*X+Y*Y+Z*Z)),e=Math.hypot(px-X*h,py-Y*h,(pz-Z*h)*(i<6?1.18:1))-(c[6]+(c[7]-c[6])*h);
-   if(e<best){best=e;tone=c[8]}const k=c[9],m=Math.max(0,k-Math.abs(d-e))/k;d=Math.min(d,e)-m*m*k*.25}
-  horseD.tone=tone;return d};
-function surface(f,lo,hi,s){                        // surface nets: по вершине на каждую ячейку, где формула меняет знак
+/* ───────── Лепка: тело задано набором капсул, слитых в одну функцию расстояния ───────── */
+const rgb=c=>typeof c==='number'?[c,c,c]:new Color(c).toArray();
+function clay(list){                                 // ax,ay,az, bx,by,bz, радиус a, радиус b, цвет, сглаживание, сплющивание по z
+  const L=list.map(c=>({c,X:c[3]-c[0],Y:c[4]-c[1],Z:c[5]-c[2],col:rgb(c[8]),k:c[9]||.02,f:c[10]||1})).map(o=>({...o,q:o.X*o.X+o.Y*o.Y+o.Z*o.Z||1}));
+  const f=(x,y,z)=>{let d=9,best=9,two=9,A=null,B=null;for(const{c,X,Y,Z,q,col,k,f:fl}of L){const px=x-c[0],py=y-c[1],pz=z-c[2],h=clamp((px*X+py*Y+pz*Z)/q),e=Math.hypot(px-X*h,py-Y*h,(pz-Z*h)*fl)-(c[6]+(c[7]-c[6])*h);
+     if(e<best){two=best;B=A;best=e;A=col}else if(e<two){two=e;B=col}const m=Math.max(0,k-Math.abs(d-e))/k;d=Math.min(d,e)-m*m*k*.25}
+    if(B&&A!==B&&two-best<.016){const m=.5-(two-best)/.032;f.col=[lerp(A[0],B[0],m),lerp(A[1],B[1],m),lerp(A[2],B[2],m)]}else f.col=A;return d};
+  return f}
+function surface(f,lo,hi,s,tint=(c)=>c){             // surface nets: по вершине на каждую ячейку, где формула меняет знак
   const n=lo.map((a,i)=>Math.ceil((hi[i]-a)/s)+1),[X,Y,Z]=n,at=(i,j,k)=>i+X*(j+Y*k),D=new Float32Array(X*Y*Z),id=new Int32Array(X*Y*Z).fill(-1),v=[],nr=[],c=[],ix=[];
   for(let k=0;k<Z;k++)for(let j=0;j<Y;j++)for(let i=0;i<X;i++){const d=D[at(i,j,k)]=f(lo[0]+i*s,lo[1]+j*s,lo[2]+k*s);
-    for(let q=Math.floor((d/1.2-.04)/s);q>0&&i<X-1;q--)D[at(++i,j,k)]=1}   // далеко от тела считать незачем
-  const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
-  for(let k=0;k<Z-1;k++)for(let j=0;j<Y-1;j++)for(let i=0;i<X-1;i++){const q=[];for(let m=0;m<8;m++)q.push(D[at(i+(m&1),j+(m>>1&1),k+(m>>2))]);
+    for(let q=Math.floor((d/1.3-.04)/s);q>0&&i<X-1;q--)D[at(++i,j,k)]=1}   // далеко от тела считать незачем
+  const E=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],q=new Float32Array(8);
+  for(let k=0;k<Z-1;k++)for(let j=0;j<Y-1;j++)for(let i=0;i<X-1;i++){let neg=0;for(let m=0;m<8;m++)if((q[m]=D[at(i+(m&1),j+(m>>1&1),k+(m>>2))])<0)neg++;if(!neg||neg===8)continue;
     let a=0,b=0,e=0,cnt=0;for(const[p,r]of E)if(q[p]<0!==q[r]<0){const t=q[p]/(q[p]-q[r]);a+=lerp(p&1,r&1,t);b+=lerp(p>>1&1,r>>1&1,t);e+=lerp(p>>2,r>>2,t);cnt++}
-    if(!cnt)continue;id[at(i,j,k)]=v.length/3;const x=lo[0]+(i+a/cnt)*s,y=lo[1]+(j+b/cnt)*s,z=lo[2]+(k+e/cnt)*s,h=.012;v.push(x,y,z);
-    const N=new V3(f(x+h,y,z)-f(x-h,y,z),f(x,y+h,z)-f(x,y-h,z),f(x,y,z+h)-f(x,y,z-h)).normalize();nr.push(N.x,N.y,N.z);f(x,y,z);c.push(f.tone,f.tone,f.tone)}
+    id[at(i,j,k)]=v.length/3;const x=lo[0]+(i+a/cnt)*s,y=lo[1]+(j+b/cnt)*s,z=lo[2]+(k+e/cnt)*s,h=s*.4;v.push(x,y,z);
+    const N=new V3(f(x+h,y,z)-f(x-h,y,z),f(x,y+h,z)-f(x,y-h,z),f(x,y,z+h)-f(x,y,z-h)).normalize();nr.push(N.x,N.y,N.z);f(x,y,z);c.push(...tint(f.col,x,y,z))}
   for(let k=1;k<Z-1;k++)for(let j=1;j<Y-1;j++)for(let i=1;i<X-1;i++){const o=D[at(i,j,k)]<0;
     const quad=(a,b,e,g,flip)=>flip?ix.push(a,e,b,a,g,e):ix.push(a,b,e,a,e,g);
     if(o!==D[at(i+1,j,k)]<0)quad(id[at(i,j-1,k-1)],id[at(i,j,k-1)],id[at(i,j,k)],id[at(i,j-1,k)],!o);
     if(o!==D[at(i,j+1,k)]<0)quad(id[at(i-1,j,k-1)],id[at(i-1,j,k)],id[at(i,j,k)],id[at(i,j,k-1)],!o);
     if(o!==D[at(i,j,k+1)]<0)quad(id[at(i-1,j-1,k)],id[at(i,j-1,k)],id[at(i,j,k)],id[at(i-1,j,k)],!o)}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nr,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(ix);return g}
-const HERD=[ // x, z, куда смотрит, рост, масть, фаза; у идущих вместо места центр и радиус круга
- [-6.9,-3.4,.5,1,'#8a4a24',0],[-9.6,-6.8,2.6,1.04,'#5c3420',1.9],[-8.3,-7.6,2.2,.66,'#a8693a',3.1],[-12.2,-4.6,-.4,1,'#b9ab97',4.2],[-13.8,-10.5,.9,1.02,'#3a2a24',5.5],
- [12.4,-9.6,2.9,1,'#a8622f',2.4],[14.6,-7.4,.3,.98,'#c9a46a',.8],[10.2,-13.2,3.6,1.03,'#6b3a22',3.7],
- [-11,-17,5.5,1.02,'#94502a',0,1],[-11,-17,6.6,.98,'#d2c5b0',2.2,1],[16,-19,6,1,'#4a2d20',1.1,1]];
-if(small)HERD.splice(8,3);                          // на телефоне табун меньше
-const horseM=std({vertexColors:true,roughness:.62});
-horseM.onBeforeCompile=s=>{s.vertexShader=`attribute vec3 iA;
+/* Копилка: много мелких деталей складываются в одну сетку с цветами в вершинах */
+function bag(){const P=[],N=[],C=[],I=[];return{
+  add(g,c,m){if(m)g.applyMatrix4(m);const b=P.length/3,p=g.attributes.position.array,n=g.attributes.normal.array,k=c==null?g.attributes.color.array:null,q=k||rgb(c);
+    for(let i=0;i<p.length;i++){P.push(p[i]);N.push(n[i]);C.push(k?k[i]:q[i%3])}const ix=g.index;if(ix)for(const i of ix.array)I.push(b+i);else for(let i=0;i<p.length/3;i++)I.push(b+i);return this},
+  ball(x,y,z,a,b,e,c,n=10){return this.add(new THREE.SphereGeometry(1,n,Math.ceil(n*.7)),c,new M4().makeScale(a,b,e).setPosition(x,y,z))},
+  hair(pts,r,c,seg=5){                               // прядь: сужающаяся трёхгранная трубка вдоль кривой
+    const k=new THREE.CatmullRomCurve3(pts.map(p=>new V3(...p))),g=new THREE.CylinderGeometry(1,1,1,4,seg,true),p=g.attributes.position,o=new V3;
+    for(let i=0;i<p.count;i++){const t=.5-p.getY(i),w=r*(t<.35?.7+t*.86:1-.85*(t-.35)/.65);k.getPoint(clamp(t),o);p.setXYZ(i,o.x+p.getX(i)*w,o.y,o.z+p.getZ(i)*w)}g.computeVertexNormals();return this.add(g,c)},
+  geo(){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);return g}}}
+
+/* ───────── Лошади ───────── */
+const horseD=clay([
+ [-.5,1.02,0,.38,.99,0,.265,.255,1,.12,1.12],[-.12,.92,0,.14,.91,0,.265,.27,.96,.12,1.1],[-.62,1.1,0,-.48,1.13,0,.235,.235,1,.12,1.1],[.5,.99,0,.58,1.06,0,.215,.18,1,.1],[.28,1.23,0,.44,1.26,0,.11,.12,1,.12,1.3],
+ [.55,1.12,0,.98,1.6,0,.2,.098,1,.1,1.45],[.6,1.02,0,.96,1.5,0,.12,.07,1,.08,1.3],                                  // шея и горло
+ [1.0,1.645,0,1.16,1.5,0,.092,.074,1,.05,1.1],[1.14,1.53,0,1.315,1.345,0,.066,.05,1,.04,1.05],[1.045,1.55,0,1.2,1.4,0,.078,.045,1,.03,1.25],   // череп, нос, нижняя челюсть
+ [1.31,1.35,0,1.35,1.315,0,.052,.043,.42,.025],[1.25,1.335,0,1.3,1.3,0,.036,.03,.4,.012],                                               // морда и нижняя губа
+ ...[-1,1].flatMap(s=>[[1.02,1.56,s*.04,1.07,1.51,s*.043,.06,.052,1,.03],[1.07,1.635,s*.054,1.125,1.585,s*.057,.026,.022,1,.018],          // щека, надбровье
+  [.42,1.08,s*.115,.5,.88,s*.13,.14,.105,1,.08],[.48,.88,s*.13,.495,.54,s*.12,.09,.05,1,.06],[.495,.53,s*.12,.5,.47,s*.12,.055,.048,.8,.03],[.5,.47,s*.12,.49,.17,s*.12,.038,.034,.5,.03],[.49,.17,s*.12,.51,.11,s*.12,.043,.038,.4,.02],[.515,.08,s*.12,.53,.03,s*.12,.043,.056,.13,.012],
+  [-.56,1.02,s*.11,-.5,.78,s*.135,.185,.125,1,.08],[-.5,.78,s*.135,-.66,.55,s*.125,.095,.055,1,.06],[-.68,.55,s*.12,-.73,.48,s*.12,.048,.05,.8,.03],[-.725,.47,s*.12,-.685,.17,s*.12,.04,.035,.5,.03],[-.685,.17,s*.12,-.665,.11,s*.12,.044,.039,.4,.02],[-.66,.08,s*.12,-.645,.03,s*.12,.043,.056,.13,.012]]),
+ [-.82,1.18,0,-.93,1.08,0,.045,.04,.4,.03]]);
+const horseGeo=(cell,k)=>{const B=bag(),dark=.1;
+ B.add(surface(horseD,[-1.02,-.06,-.36],[1.46,1.92,.36],cell,(c,x,y,z)=>{const e=Math.hypot(x-1.1,y-1.597,Math.abs(z)-.075),m=(e<.036?.35:1)*(.93+.07*Math.sin(x*31+y*17)*Math.sin(z*23+y*11))*(y>.6&&y<.82&&x<.4&&x>-.4?1.12:1);return[c[0]*m,c[1]*m,c[2]*m]}));
+ for(const s of[-1,1]){const em=new M4().makeRotationFromEuler(new THREE.Euler(s*.2,s*-.35,-.16)).setPosition(.99,1.715,s*.045);
+   B.add(new THREE.LatheGeometry([[.012,0],[.025,.03],[.027,.06],[.017,.105],[0,.145]].map(q=>new THREE.Vector2(...q)),12).scale(.62,1,1),.95,em);B.add(new THREE.SphereGeometry(1,8,8).scale(.006,.04,.016).translate(.013,.062,0),.16,em);   // ухо
+   B.ball(1.103,1.597,s*.073,.0245,.021,.014,.012,12);B.ball(1.112,1.606,s*.0865,.0048,.0048,.003,4,6);                   // глаз и блик
+   B.hair([[1.076,1.606,s*.077],[1.1,1.62,s*.086],[1.128,1.6,s*.08]],.006,.05,4);B.ball(1.345,1.345,s*.036,.011,.015,.008,.02,8)}             // веко и ноздря
+ B.hair([[1.345,1.302,.03],[1.27,1.335,.046],[1.22,1.37,.046]],.004,.06,3);B.hair([[1.345,1.302,-.03],[1.27,1.335,-.046],[1.22,1.37,-.046]],.004,.06,3);
+ for(let i=0;i<k;i++){const t=i/(k-1),x=lerp(.36,.955,t),y=lerp(1.33,1.725,t)-.02*Math.sin(t*3),w=lerp(.125,.075,t),L=.2+rnd()*.1,g=.8+rnd()*.5;                     // грива на одну сторону
+   B.hair([[x,y-.02,-.01],[x+rnd()*.02,y+.006+rnd()*.014,.03],[x+rnd()*.05,y-.05,w*.95+rnd()*.012],[x-.02+rnd()*.09,y-L,w*1.1+rnd()*.035]],.015+rnd()*.012,dark*g)}
+ for(let i=0;i<k*.3;i++)B.hair([[.985,1.74,(rnd()-.5)*.05],[1.06,1.715,(rnd()-.5)*.05],[1.12+rnd()*.03,1.61-rnd()*.04,(rnd()-.5)*.07]],.012,dark*(.8+rnd()*.5),4);
+ for(let i=0;i<k*.9;i++){const a=rnd()*6.283,q=Math.sqrt(rnd()),z=Math.cos(a)*q,x=Math.sin(a)*q;                                              // хвост
+   B.hair([[-.86,1.16,z*.02],[-.955-x*.02,1.07,z*.035],[-1.0-x*.05,.78,z*.075],[-.985-x*.05,.36-rnd()*.14,z*.06]],.021,dark*(.7+rnd()*.7),6)}
+ return B.geo()};
+const HERD=[ // x, z, куда смотрит, рост, масть, фаза, радиус круга для идущих (тогда x и z его центр), проточина, носки, поднята ли голова
+ [7.75,1.1,5.05,1,'#8f4a22',1.3,0,1,1,1],[-6.9,-3.4,.5,1,'#8a4a24',0,0,1,0],[-9.6,-6.8,2.6,1.04,'#5c3420',1.9],[-8.3,-7.6,2.2,.66,'#a8693a',3.1,0,1,1],[-12.2,-4.6,-.4,1,'#b9ab97',4.2],
+ [12.4,-9.6,2.9,1,'#a8622f',2.4,0,0,1],[14.6,-7.4,.3,.98,'#c9a46a',.8],[10.2,-13.2,3.6,1.03,'#6b3a22',3.7,0,1,0],[-13.8,-10.5,.9,1.02,'#3a2a24',5.5],
+ [-11,-17,0,1.02,'#94502a',0,5.5],[-11,-17,0,.98,'#d2c5b0',2.2,6.6],[16,-19,0,1,'#4a2d20',1.1,6]].slice(0,small?8:12);
+const horseM=std({vertexColors:true,roughness:.55});
+horseM.onBeforeCompile=s=>{s.vertexShader=`attribute vec3 iA;attribute vec2 iB;
  vec2 rz(vec2 p,float a){float c=cos(a),q=sin(a);return vec2(c*p.x-q*p.y,q*p.x+c*p.y);}
  void gait(inout vec3 p,inout vec3 n,vec3 o){
   float leg=smoothstep(.95,.62,o.y)*step(-.83,o.x),fr=step(0.,o.x),ph=iA.y+(fr>.5?0.:1.57)+(o.z>0.?3.1416:0.);
   float a=iA.z*sin(ph)*leg,kn=iA.z*max(0.,cos(ph))*smoothstep(.55,.42,o.y)*leg*1.3;
-  vec2 h=vec2(fr>.5?.48:-.58,.95),k=vec2(fr>.5?.49:-.68,.5);p.xy=k+rz(p.xy-k,-kn);n.xy=rz(n.xy,-kn);p.xy=h+rz(p.xy-h,a);n.xy=rz(n.xy,a);
-  float tail=smoothstep(-.84,-.9,o.x)*smoothstep(1.15,.5,o.y);p.z+=tail*sin(iA.y*.9+iA.x*2.)*.09;
+  vec2 h=vec2(fr>.5?.48:-.58,.95),k=vec2(fr>.5?.49:-.7,.5);p.xy=k+rz(p.xy-k,-kn);n.xy=rz(n.xy,-kn);p.xy=h+rz(p.xy-h,a);n.xy=rz(n.xy,a);
+  float tail=smoothstep(-.84,-.92,o.x)*smoothstep(1.15,.4,o.y);p.z+=tail*sin(iA.y*.9+iA.x*2.)*.13;
   float hd=smoothstep(-.02,.16,dot(o.xy-vec2(1.,1.62),vec2(.7,-.7)))*step(.9,o.x);float b=hd*iA.x*.8;p.xy=vec2(1.,1.62)+rz(p.xy-vec2(1.,1.62),b);n.xy=rz(n.xy,b);
-  float w=smoothstep(.02,.62,dot(o.xy-vec2(.5,1.13),vec2(.67,.74)))*step(.42,o.x)*step(1.,o.y);float g=-iA.x*1.8*w;p.xy=vec2(.5,1.13)+rz(p.xy-vec2(.5,1.13),g);n.xy=rz(n.xy,g);}
-`+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normal;vec3 hp=position;gait(hp,objectNormal,position);').replace('#include <begin_vertex>','vec3 transformed=hp;')};
-const horseG=surface(horseD,[-1.14,-.06,-.36],[1.46,1.95,.36],small?.042:.03);
-const horses=inst(horseG,horseM,HERD.length),iA=new THREE.InstancedBufferAttribute(new Float32Array(HERD.length*3),3);horseG.setAttribute('iA',iA);horses.castShadow=horses.receiveShadow=false;
-HERD.forEach((h,i)=>horses.setColorAt(i,new Color(h[4])));
+  float w=smoothstep(.02,.62,dot(o.xy-vec2(.5,1.13),vec2(.67,.74)))*step(.35,o.x)*step(1.,o.y);float g=-iA.x*1.8*w;p.xy=vec2(.5,1.13)+rz(p.xy-vec2(.5,1.13),g);n.xy=rz(n.xy,g);}
+`+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 objectNormal=normal;vec3 hp=position;gait(hp,objectNormal,position);').replace('#include <begin_vertex>','vec3 transformed=hp;')
+ .replace('#include <color_vertex>',`#include <color_vertex>
+  {vec3 o=position;float up=dot(o.xy-vec2(1.1,1.55),vec2(.72,.7));float m=iB.x*smoothstep(.034,.018,abs(o.z))*smoothstep(.02,.045,up)*step(1.06,o.x)*step(1.37,o.y)*step(.5,color.r);
+   m=max(m,iB.y*smoothstep(.34,.3,o.y)*step(.085,o.y)*step(-.83,o.x));vColor.rgb=mix(vColor.rgb,vec3(.82,.78,.72),m);}`)};
+const horseSets=[[0,9,small?.036:.024,small?30:54],[9,12,.04,24]].filter(([a])=>a<HERD.length).map(([a,b,cell,k])=>{const L=HERD.slice(a,b),g=horseGeo(cell,k),o=inst(g,horseM,L.length),A=new THREE.InstancedBufferAttribute(new Float32Array(L.length*3),3);
+  g.setAttribute('iA',A);g.setAttribute('iB',new THREE.InstancedBufferAttribute(new Float32Array(L.flatMap(h=>[h[7]||0,h[8]||0])),2));o.castShadow=o.receiveShadow=false;L.forEach((h,i)=>o.setColorAt(i,new Color(h[4])));return{a,L,o,A}});
 const blobM=new THREE.MeshBasicMaterial({map:tex(64,64,(x,w)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#0a0d12b0');g.addColorStop(1,'#0a0d1200');x.fillStyle=g;x.fillRect(0,0,w,w)}),transparent:true,depthWrite:false});
 const blobs=inst(new THREE.PlaneGeometry(2.7,1.25).rotateX(-Math.PI/2),blobM,HERD.length);blobs.castShadow=blobs.receiveShadow=false;
-function herd(tm){HERD.forEach(([x,z,a,s,,f,go],i)=>{let g,ph=tm*.7+f,amp=0,yw=a-Math.PI/2;
-    if(go){const b=f-tm*.62/a;x+=Math.cos(b)*a;z+=Math.sin(b)*a;yw=Math.atan2(Math.cos(b),Math.sin(b));s=1;g=.12+.05*Math.sin(tm*2);ph=tm*2.6+f*3;amp=.36}
+function herd(tm){for(const{a:first,L,o,A}of horseSets){L.forEach(([x,z,a,s,,f,go,,,alert],i)=>{let g,ph=tm*.7+f,amp=0,yw=a-Math.PI/2;
+    if(go){const b=f-tm*.62/go;x+=Math.cos(b)*go;z+=Math.sin(b)*go;yw=Math.atan2(Math.cos(b),Math.sin(b));g=.12+.05*Math.sin(tm*2);ph=tm*2.6+f*3;amp=.36}
+    else if(alert)g=.1+.07*Math.sin(tm*.5);
     else g=.93*ss(-.55,.1,Math.sin(tm*.13+f*1.7))+.03*Math.sin(tm*1.9+f);
-    iA.setXYZ(i,g,ph,amp);T.q.setFromAxisAngle(UP,yw);T.p.set(x,land(x,z),z);T.s.setScalar(s);horses.setMatrixAt(i,T.m.compose(T.p,T.q,T.s));T.p.y+=.05;blobs.setMatrixAt(i,T.m.compose(T.p,T.q,T.s));T.s.setScalar(1)});
-  iA.needsUpdate=horses.instanceMatrix.needsUpdate=blobs.instanceMatrix.needsUpdate=true}
+    A.setXYZ(i,g,ph,amp);T.q.setFromAxisAngle(UP,yw);T.p.set(x,land(x,z),z);T.s.setScalar(s);o.setMatrixAt(i,T.m.compose(T.p,T.q,T.s));T.p.y+=.05;blobs.setMatrixAt(first+i,T.m.compose(T.p,T.q,T.s));T.s.setScalar(1)});
+  A.needsUpdate=o.instanceMatrix.needsUpdate=true}blobs.instanceMatrix.needsUpdate=true}
 
 /* ───────── Алтыбақан: шесть жердей, перекладина и качели-маятник ───────── */
 const alty=new THREE.Group();alty.position.set(7.4,0,-2.6);alty.rotation.y=.42;scene.add(alty);
@@ -693,12 +742,12 @@ add(new THREE.CylinderGeometry(.66,.64,.045,56),[M.wood2,std({map:tex(1024,1024,
   for(let i=0;i<14;i++){x.save();x.translate(c,c);x.rotate(i/14*Math.PI*2);horn(x,0,-398,44,'#B4231F');x.restore()}}),roughness:.8}),M.wood2],tea).position.y=TBL-.023;
 for(let i=0;i<4;i++){const a=i*Math.PI/2+.78;rod([Math.cos(a)*.44,0,Math.sin(a)*.44],[Math.cos(a)*.4,TBL-.04,Math.sin(a)*.4],.034,M.wood,tea,.045)}
 /* Көрпе вокруг стола */
-['#1E4F8F','#B4231F','#2E7D6B','#B4231F','#1E4F8F'].forEach((c,i)=>{const a=(i-2)*.95+Math.PI,o=add(new THREE.CapsuleGeometry(.06,.72,5,14).rotateZ(Math.PI/2),std({map:tex(256,64,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);for(let k=0;k<4;k++)horn(x,32+k*64,34,17,'#F2C14A',k%2?-1:1)},2,2),roughness:1}),tea);
-  o.scale.set(1,.75,3.9);o.position.set(Math.sin(a)*1.06,.04,Math.cos(a)*1.06);o.rotation.y=a});
-const sam=new THREE.Group();sam.position.set(-.24,TBL,-.2);tea.add(sam);
+['#1E4F8F','#B4231F','#2E7D6B','#B4231F','#1E4F8F'].forEach((c,i)=>{const a=[Math.PI+.4,Math.PI-.4,Math.PI+1.42,Math.PI-1.42,-.98][i],o=add(new THREE.CapsuleGeometry(.06,.72,5,14).rotateZ(Math.PI/2),std({map:tex(256,64,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);for(let k=0;k<4;k++)horn(x,32+k*64,34,17,'#F2C14A',k%2?-1:1)},2,2),roughness:1}),tea);
+  o.scale.set(1,.75,3.9);o.position.set(Math.sin(a)*1.13,.04,Math.cos(a)*1.13);o.rotation.y=a});
+const sam=new THREE.Group();sam.position.set(.31,TBL,-.13);tea.add(sam);
 lathe([[0,0],[.095,0],[.1,.014],[.082,.03],[.04,.05],[.036,.075],[.062,.092],[.098,.13],[.121,.19],[.128,.25],[.122,.3],[.112,.325],[.12,.335],[.118,.347],[.08,.362],[.045,.372],[.045,.41],[.058,.418],[.056,.43],[0,.432]],brass,sam);
 for(const s of[-1,1]){const h=add(new THREE.TorusGeometry(.036,.009,8,20,Math.PI*1.25),brass,sam);h.position.set(s*.135,.255,0);h.rotation.set(0,0,s>0?-2:-.2+Math.PI-1.05);rod([s*.166,.235,0],[s*.166,.275,0],.012,M.wood2,sam)}
-const tapA=.85,tap=new THREE.Group();tap.rotation.y=tapA;sam.add(tap);       // кран смотрит на гостя
+const tapA=-.35,tap=new THREE.Group();tap.rotation.y=tapA;sam.add(tap);       // кран смотрит на гостя
 rod([0,.135,.09],[0,.13,.185],.01,brass,tap);rod([0,.14,.178],[0,.1,.186],.009,brass,tap);rod([0,.13,.165],[0,.175,.165],.006,brass,tap);rod([-.025,.176,.165],[.025,.176,.165],.007,brass,tap);
 /* Чайник для крепкой заварки стоит на самоваре */
 const porc=std({map:tex(512,128,(x,w,h)=>{x.fillStyle='#FBF8F0';x.fillRect(0,0,w,h);x.fillStyle='#1E4F8F';x.fillRect(0,34,w,58);for(let i=0;i<8;i++)horn(x,32+i*64,66,20,'#F2C14A',i%2?-1:1)}),roughness:.22,side:THREE.DoubleSide});
@@ -708,18 +757,18 @@ lathe([[0,0],[.04,0],[.062,.025],[.07,.055],[.058,.085],[.036,.1],[.03,.108],[.0
 const cupG=new THREE.LatheGeometry([[0,.004],[.026,0],[.028,.009],[.046,.024],[.06,.046],[.066,.064],[.063,.064],[.056,.045],[.042,.026],[0,.018]].map(q=>new THREE.Vector2(...q)),32);
 const teaM=std({color:'#B9763F',roughness:.12}),cupAt=(x,z,full=.5)=>{const g=new THREE.Group();g.position.set(x,TBL,z);tea.add(g);add(cupG,porc,g);
   const l=add(new THREE.CircleGeometry(1,28).rotateX(-Math.PI/2),teaM,g);l.castShadow=false;g.fill=k=>{l.visible=k>.02;l.position.y=lerp(.02,.058,k);l.scale.setScalar(lerp(.03,.0605,Math.sqrt(k)))};g.fill(full);return g};
-cupAt(.34,-.38);cupAt(-.47,.12);cupAt(.02,-.5);
-const guest=cupAt(.2,.38,.45);
+cupAt(.17,-.47);cupAt(-.5,.25);cupAt(.52,.12);
+const guest=cupAt(.02,.46,.45);
 /* Баурсаки горкой, құрт и мёд */
 const dough=std({color:'#D08A3C',roughness:.75}),bowl=(x,z,s,m)=>{const g=new THREE.Group();g.position.set(x,TBL,z);g.scale.setScalar(s);tea.add(g);add(cupG,m,g);return g};
-bowl(.14,-.06,2.5,M.wood);
-{const g=new THREE.IcosahedronGeometry(.034,3),o=inst(g,dough,34,tea),p=new V3,q=new Q4,s=new V3,c=new Color;for(let i=0;i<34;i++){const l=i<16?0:i<27?1:i<33?2:3,n=[16,11,6,1][l],k=i-[0,16,27,33][l],r=n<2?0:[.112,.085,.045,0][l]*(k%3?1:.62);
-   p.set(.14+Math.cos(k/n*6.283+l)*r,TBL+.145+l*.04,-.06+Math.sin(k/n*6.283+l)*r);q.setFromEuler(new THREE.Euler(rnd()*6,rnd()*6,rnd()*6));s.set(1+rnd()*.3,.82+rnd()*.2,.95+rnd()*.25);o.setMatrixAt(i,T.m.compose(p,q,s));o.setColorAt(i,c.setHSL(.085,.05+rnd()*.3,.72+rnd()*.28))}}
-bowl(.44,.05,1.35,porc);{const k=std({color:'#F6EFDD',roughness:.95});for(let i=0;i<9;i++)add(new THREE.SphereGeometry(.02,10,8),k,tea).position.set(.44+Math.cos(i*2.4)*.042*(i<7),TBL+.058+(i>6)*.028+i*.0005,.05+Math.sin(i*2.4)*.042*(i<7))}
-const honey=bowl(-.12,.27,1.15,porc);{const h=add(new THREE.CircleGeometry(.056,24).rotateX(-Math.PI/2),std({color:'#E39A17',roughness:.08}),honey);h.position.y=.047}
+bowl(-.13,-.1,2.3,M.wood);
+{const g=new THREE.IcosahedronGeometry(.034,3),o=inst(g,dough,34,tea),p=new V3,q=new Q4,s=new V3,c=new Color;for(let i=0;i<34;i++){const l=i<16?0:i<27?1:i<33?2:3,n=[16,11,6,1][l],k=i-[0,16,27,33][l],r=n<2?0:[.103,.078,.042,0][l]*(k%3?1:.62);
+   p.set(-.13+Math.cos(k/n*6.283+l)*r,TBL+.132+l*.04,-.1+Math.sin(k/n*6.283+l)*r);q.setFromEuler(new THREE.Euler(rnd()*6,rnd()*6,rnd()*6));s.set(1+rnd()*.3,.82+rnd()*.2,.95+rnd()*.25);o.setMatrixAt(i,T.m.compose(p,q,s));o.setColorAt(i,c.setHSL(.085,.05+rnd()*.3,.72+rnd()*.28))}}
+bowl(-.3,.36,1.35,porc);{const k=std({color:'#F6EFDD',roughness:.95});for(let i=0;i<9;i++)add(new THREE.SphereGeometry(.02,10,8),k,tea).position.set(-.3+Math.cos(i*2.4)*.042*(i<7),TBL+.058+(i>6)*.028+i*.0005,.36+Math.sin(i*2.4)*.042*(i<7))}
+const honey=bowl(.27,.37,1.15,porc);{const h=add(new THREE.CircleGeometry(.056,24).rotateX(-Math.PI/2),std({color:'#E39A17',roughness:.08}),honey);h.position.y=.047}
 /* Струя и пар */
 const jet=add(new THREE.CylinderGeometry(.0045,.0032,1,8).translate(0,-.5,0),std({color:'#C98B50',roughness:.1}),tea);jet.castShadow=false;
-const TAP=new V3(-.24+Math.sin(tapA)*.186,TBL+.1,-.2+Math.cos(tapA)*.186),HOME=new V3(.2,TBL,.38);
+const TAP=new V3(.31+Math.sin(tapA)*.186,TBL+.1,-.13+Math.cos(tapA)*.186),HOME=new V3(.02,TBL,.46);
 const steam=[...Array(14)].map((_,i)=>{const o=new THREE.Sprite(new THREE.SpriteMaterial({map:puffTex,transparent:true,depthWrite:false,rotation:i*1.3}));o.userData=i<6?[0,.56]:i<10?[1,.07]:[2,.07];tea.add(o);return o});
 let pour=-1;                                          // секунды с начала наливания
 function serve(dt,tm){
@@ -727,12 +776,12 @@ function serve(dt,tm){
     guest.position.lerpVectors(HOME,T.p.set(TAP.x,TBL,TAP.z),go);guest.position.y+=.05*Math.sin(Math.PI*clamp(go))*(go<1);guest.fill(level);
     jet.visible=pour>1.05&&pour<3.2;jet.position.copy(TAP);jet.scale.set(1,TAP.y-TBL-lerp(.02,.045,level),1);if(pour>4.6){pour=-1;guest.position.copy(HOME)}}
   else jet.visible=false;
-  steam.forEach((o,i)=>{const[k,y]=o.userData,q=(tm*.24+i*.37)%1,b=k===0?sam.position:k===1?guest.position:T.p2.set(.34,TBL,-.38);
+  steam.forEach((o,i)=>{const[k,y]=o.userData,q=(tm*.24+i*.37)%1,b=k===0?sam.position:k===1?guest.position:T.p2.set(.17,TBL,-.47);
     o.position.set(b.x+Math.sin(tm*.7+i*2)*.02*q,(k?b.y:TBL)+y+q*(k?.17:.3),b.z);o.scale.setScalar((k?.05:.07)+q*(k?.09:.17));o.material.opacity=Math.sin(Math.PI*q)*.34})}
 function pourTea(){if(pour>=0)return;pour=0;audio();const sr=ac.sampleRate,b=ac.createBuffer(1,sr*2.2,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(.6+.4*Math.sin(i/sr*60+Math.sin(i/sr*23)*3));
   const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+1.05;s.buffer=b;f.type='bandpass';f.Q.value=5;f.frequency.setValueAtTime(620,t);f.frequency.linearRampToValueAtTime(1500,t+2.1);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.setValueAtTime(.16,t+1.95);g.gain.linearRampToValueAtTime(0,t+2.15);s.connect(f).connect(g).connect(ac.destination);s.start(t)}
-const hitTea=hitBox(tea,.6,.7,.6,-.24,TBL+.3,-.2),hitCup=hitBox(tea,.2,.16,.2,.2,TBL+.05,.38);
+const hitTea=hitBox(tea,.6,.7,.6,.31,TBL+.3,-.13),hitCup=hitBox(tea,.2,.16,.2,.02,TBL+.05,.46);
 
 /* ───────── Бесік ───────── */
 const besik=new THREE.Group();besik.position.set(1.72,.02,-.72);besik.rotation.y=-.62;inner.add(besik);props.push(besik);
@@ -780,6 +829,79 @@ const sad=new THREE.Group();sad.position.set(-1.78,.02,-1.02);sad.rotation.y=.95
    s.fragmentShader='varying float vL;float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}\n'+s.fragmentShader.replace('#include <alphatest_fragment>',`#include <alphatest_fragment>
     {vec2 q=vMapUv*vec2(150.,200.);vec2 c=floor(q);float H=hs(c);if(vL>0.&&(H<vL*.92||length(fract(q)-.5)>.62*(1.05-vL*vL)))discard;diffuseColor.rgb*=.75+.75*vL;}`)};
  const o=add(g,m,inner);props.push(o);o.castShadow=false;const a=Math.PI+.72;o.position.set(Math.sin(a)*2.885,.16,Math.cos(a)*2.885);o.rotation.y=a+Math.PI;}
+/* ───────── Семья за дастарханом. Люди вылеплены так же, как лошади; строятся, когда страница уже открылась ───────── */
+const SKIN='#D9A27C',famM=std({vertexColors:true,roughness:.82,side:THREE.DoubleSide}),fam=new THREE.Group();inner.add(fam);props.push(fam);
+const cell=small?1.45:1;
+/* Точка на поверхности, если смотреть спереди: так черты лица и кайма ложатся точно на форму */
+const front=(f,x,y,z=.6)=>{for(let i=0;i<60;i++){const d=f(x,y,z);if(d<.0008)break;z-=Math.max(.0008,d*.8);if(z<-.3)break}return z};
+const line=(B,f,pts,r,c,lift=0)=>{const k=new THREE.CatmullRomCurve3(pts.map(([x,y])=>new V3(x,y,front(f,x,y)+lift)));return B.add(new THREE.TubeGeometry(k,Math.max(8,pts.length*4),r,6),c)};
+const ring=(B,y,r,t,c)=>B.add(new THREE.TorusGeometry(r,t,6,40).rotateX(Math.PI/2),c,new M4().makeTranslation(0,y,0));
+const turn=(B,pts,c)=>B.add(new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(...p)),36),c);
+/* Голова: начало координат в основании шеи, рост головы около 25 см, взгляд вдоль +z */
+function head({skin=SKIN,hair='#1b1412',kind,old=0,child=0}){const B=bag(),w=child?1.04:1;
+  const f=clay([[0,-.06,-.012,0,.07,-.005,.054,.048,skin,.03],[0,.172,-.012,0,.18,-.004,.094*w,.094*w,skin,.03,.96],[0,.12,.018,0,.135,.02,.072,.078,skin,.04],[0,.074,.04,0,.08,.04,child?.032:.036,.036,skin,.04],
+    ...[-1,1].flatMap(s=>[[s*.04,.118,.05,s*.042,.12,.048,child?.036:.031,.03,skin,.03],[s*.089*w,.128,-.004,s*.092*w,.15,-.008,.013,.017,skin,.012]]),
+    [0,.142,.092,0,.12,.103,.007,.0125,skin,.016],[-.011,.114,.095,.011,.114,.095,.008,.008,skin,.012],[-.012,.09,.075,.012,.09,.075,.014,.014,skin,.02]]);
+  B.add(surface(f,[-.12,-.1,-.13],[.12,.29,.15],.0085*cell,(c,x,y,z)=>{const e=Math.hypot(Math.abs(x)-.047,y-.112)/.026,m=z>.03?Math.max(0,1-e)*(child?.5:.3):0;return[c[0],c[1]*(1-m*.45),c[2]*(1-m*.4)]}));
+  const ey=.15;for(const s of[-1,1]){const z=front(f,s*.034,ey);B.ball(s*.034,ey,z-.0035,.0145,child?.0098:.0078,.007,'#F4EEE6',12);B.ball(s*.0335,ey-.0004,z+.0012,.0078,.0078,.0036,'#2a150c',12);B.ball(s*.0335+.0028,ey+.0032,z+.0044,.0018,.0018,.0012,'#ffffff',6);
+    line(B,f,[[s*.019,ey+.002],[s*.033,ey+.0095],[s*.05,ey+.003]],.0024,'#1c100c',.001);                                              // веко
+    line(B,f,[[s*.017,ey+.021],[s*.034,ey+.027],[s*.053,ey+.02]],old?.0036:.0032,old>1?'#d8d2c8':hair,.001);                          // бровь
+    if(old){line(B,f,[[s*.054,ey-.002],[s*.063,ey+.004]],.0012,'#a87455',0);line(B,f,[[s*.026,.112],[s*.036,.096],[s*.037,.084]],.0014,'#b57f5e',0)}}
+  line(B,f,[[-.024,.0945],[-.012,.089],[0,.0875],[.012,.089],[.024,.0945]],.0032,child||kind==='mother'?'#b0463f':'#96503f',.0005);
+  const veil=(list,open,c,trim)=>{const v=clay(list),g=(x,y,z)=>Math.max(v(x,y,z),-(Math.hypot(x/open[0],(y-open[2])/open[1],(z-.12)/.13)-1)*.06);g.col=rgb(c);
+    B.add(surface(g,[-.2,-.2,-.19],[.2,.31,.19],.011*cell,()=>rgb(c)));const p=[];for(let i=0;i<26;i++){const a=i/26*6.283,x=Math.cos(a)*open[0]*1.0,y=open[2]+Math.sin(a)*open[1]*1.0;p.push(new V3(x,y,front(v,x,y)-.004))}
+    B.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p,true),60,.0042,6),trim)};
+  const cap=(c,band,y=.195)=>{turn(B,[[.1,y-.004],[.105,y+.004],[.102,y+.04],[.082,y+.066],[.03,y+.078],[0,y+.079]],c);ring(B,y+.006,.1045,.006,band);ring(B,y+.036,.1025,.003,band);
+    for(let i=0;i<12;i++){const a=i/12*6.283;B.ball(Math.sin(a)*.105,y+.021,Math.cos(a)*.105,.008,.008,.003+.005*Math.abs(Math.sin(a)),band,6)}};
+  if(kind==='grandpa'){B.add(surface(clay([[0,.155,-.03,0,.16,-.03,.093,.093,'#d9d4ca']]),[-.11,.05,-.13],[.11,.27,.0],.012*cell),null);
+    turn(B,[[.108,.182],[.137,.186],[.139,.199],[.118,.212],[.1,.262],[.055,.325],[0,.352]],'#F3EEE2');ring(B,.19,.137,.0065,'#1d1b1c');for(let i=0;i<4;i++){const a=i*Math.PI/2+.78,p=[];for(let k=0;k<=6;k++){const t=k/6,r=lerp(.12,.0,Math.pow(t,1.5));p.push([Math.sin(a)*r,.205+t*.15,Math.cos(a)*r])}B.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>new V3(...q))),12,.0036,5),'#1d1b1c')}
+    for(let i=0;i<70;i++){const x=(rnd()-.5)*.105,y=.082-rnd()*.022+Math.abs(x)*.75,z=front(f,x,y);B.hair([[x,y,z-.004],[x*.9,y-.035,z+.008],[x*.45,y-.1-rnd()*.05,z+.006-rnd()*.02]],.006,.78+rnd()*.2,4)}   // борода
+    for(const s of[-1,1])for(let i=0;i<9;i++){const z=front(f,s*.008,.1);B.hair([[s*(.002+i*.001),.103,z],[s*.02,.0995-i*.0008,z+.003],[s*(.036+rnd()*.008),.084-i*.0012,z-.012]],.0036,.8+rnd()*.18,3)}}
+  if(kind==='father'){B.add(surface(clay([[0,.17,-.022,0,.175,-.02,.098,.098,hair,.02],[0,.1,-.05,0,.12,-.05,.058,.07,hair,.03]]),[-.11,.03,-.13],[.11,.2,.012],.011*cell),null);cap('#16386f','#F2C14A');
+    for(const s of[-1,1])for(let i=0;i<9;i++){const z=front(f,s*.008,.1);B.hair([[s*(.002+i*.001),.1035,z],[s*.018,.101-i*.0008,z+.002],[s*(.03+rnd()*.005),.092-i*.001,z-.008]],.003,.05,3)}}
+  if(kind==='grandma'){veil([[0,.175,-.018,0,.185,-.018,.117,.112,'#fff',.04],[0,.03,.0,0,.1,.0,.105,.098,'#fff',.05],[-.075,-.075,.0,.075,-.075,.0,.1,.1,'#fff',.06],[0,-.13,.08,0,-.06,.06,.055,.075,'#fff',.05]],[.064,.082,.13],'#F7F3EA','#B4231F');
+    turn(B,[[.1,.222],[.121,.228],[.127,.25],[.12,.276],[.095,.294],[.04,.302],[0,.303]],'#F7F3EA');for(let i=0;i<4;i++)ring(B,.232+i*.014,.1255-Math.abs(i-1.3)*.003,.006,i%2?'#ece5d6':'#F7F3EA')}
+  if(kind==='mother'){B.add(surface(clay([[0,.182,-.004,0,.186,-.004,.0985,.0985,hair]]),[-.11,.16,-.11],[.11,.29,.11],.011*cell,c=>c),null);
+    veil([[0,.18,-.022,0,.19,-.024,.111,.108,'#fff',.03],[0,.04,-.035,0,.12,-.03,.085,.1,'#fff',.05],[0,-.07,-.075,0,.02,-.06,.06,.08,'#fff',.05]],[.079,.1,.125],'#C4252A','#F2C14A');
+    for(const s of[-1,1]){B.ball(s*.083,.086,.022,.005,.012,.005,'#D5D8DE',8);B.ball(s*.083,.07,.022,.004,.006,.004,'#D5D8DE',8)}}
+  if(kind==='girl'){B.add(surface(clay([[0,.178,-.014,0,.184,-.012,.1025,.1015,hair,.02],[0,.1,-.045,0,.12,-.045,.066,.078,hair,.03]]),[-.12,.02,-.14],[.12,.3,.1],.011*cell,c=>c),null);cap('#B4231F','#F2C14A',.206);
+    for(let i=0;i<14;i++){const a=i*2.4,r=.006+i*.0012;B.hair([[0,.282,0],[Math.sin(a)*r,.325,Math.cos(a)*r],[Math.sin(a)*r*2.6,.365+rnd()*.012,Math.cos(a)*r*2.6]],.007,i%3?.88:.35,3)}          // үкі: перья на тақие
+    for(const s of[-1,1]){for(let i=0;i<9;i++)B.ball(s*(.07+i*.003),.075-i*.026,-.04+Math.sin(i*.35)*.02+(i%2)*.004,.0155-i*.0006,.017,.0155-i*.0006,hair,8);B.ball(s*.097,-.158,-.028,.013,.012,.013,'#F2C14A',8)}}
+  return B.geo()}
+/* Тело: сидит, скрестив ноги. Начало координат на подушке */
+function body({robe,trim,shirt='#F1E6CE',hands,fat=1,vest}){const B=bag(),H=hands.map(h=>[...h]),sl=vest||robe;
+  const L=[[0,.15,-.02,0,.2,-.02,.185*fat,.18*fat,robe,.06],[0,.22,-.025,0,.5,-.03,.165*fat,.14*fat,robe,.08,1.12],[-.12,.525,-.03,.12,.525,-.03,.078,.078,robe,.07],
+    ...[-1,1].flatMap((s,i)=>{const h=H[i],e=[s*.3,.27+Math.max(0,h[1]-.25)*.45,.06],d=new V3(h[0]-e[0],h[1]-e[1],h[2]-e[2]).normalize(),w=[h[0]-d.x*.035,h[1]-d.y*.035,h[2]-d.z*.035];
+      return[[s*.12,.13,.0,s*.37,.115,.17,.115,.095,robe,.06],[s*.37,.105,.17,s*-.02,.075,.34,.09,.065,robe,.05],[s*.18,.515,-.03,e[0],e[1],e[2],.07,.058,sl,.04],[...e,...w,.058,.05,sl,.04],
+        [...w,...h,.026,.03,SKIN,.008],[h[0],h[1],h[2],h[0]-s*.028,h[1]+.004,h[2]+.036,.027,.017,SKIN,.012],[h[0],h[1]+.01,h[2],h[0]-s*.038,h[1]+.026,h[2]+.008,.014,.01,SKIN,.01]]})];
+  const f=clay(L);B.add(surface(f,[-.5,-.02,-.26],[.5,.64,.56],.0165*cell));
+  const lap=(pts,r=.0085)=>line(B,f,pts,r,trim,.001);                                                // кайма по запаху шапана
+  B.add(surface(clay([[0,.5,.02,0,.585,-.01,.075,.06,shirt]]),[-.09,.42,-.09],[.09,.65,.12],.013*cell),null);
+  lap([[.062,.585],[.045,.53],[.012,.45],[-.015,.36],[-.02,.27]]);lap([[-.062,.585],[-.045,.53],[-.012,.47],[0,.44]]);
+  H.forEach((h,i)=>{const s=i?1:-1,e=new V3(s*.3,.27+Math.max(0,h[1]-.25)*.45,.06),d=new V3(...h).sub(e).normalize(),c=new V3(...h).addScaledVector(d,-.045);
+    B.add(new THREE.TorusGeometry(.049,.009,6,24),trim,new M4().compose(c,new Q4().setFromUnitVectors(new V3(0,0,1),d),new V3(1,1,1)))});
+  {const p=[];for(let i=0;i<=20;i++){const a=(i/20-.5)*2.5,y=.3;let q=.4;for(let k=0;k<40;k++){const e=f(Math.sin(a)*q,y,Math.cos(a)*q-.025);if(e<.001)break;q-=Math.max(.001,e*.7)}p.push(new V3(Math.sin(a)*q,y,Math.cos(a)*q-.025))}
+    if(!vest)B.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),40,.012,6),trim)}                                       // пояс
+  return B.geo()}
+const cupIn=(g,x,y,z)=>{const c=new THREE.Group();c.position.set(x,y,z);g.add(c);add(cupG,porc,c);const l=add(new THREE.CircleGeometry(.05,20).rotateX(-Math.PI/2),teaM,c);l.position.y=.042;l.castShadow=false};
+const SEATS=[ // угол вокруг стола, рост, голова, одежда, руки; angle 0 смотрит на дверь
+ {a:Math.PI+.4,s:1,h:{kind:'grandpa',old:2,hair:'#d9d4ca'},b:{robe:'#6B4A2B',trim:'#E8C878',hands:[[-.11,.33,.27],[.11,.33,.27]],fat:1.06},cup:[0,.33,.3],look:.12},
+ {a:Math.PI-.4,s:.95,h:{kind:'grandma',old:1,skin:'#D6A583',hair:'#8d8780'},b:{robe:'#5A2A5E',trim:'#D5D8DE',hands:[[-.3,.2,.27],[.3,.2,.27]],fat:1.08},look:-.2},
+ {a:Math.PI+1.42,s:1.04,h:{kind:'father'},b:{robe:'#1E4F8F',trim:'#F2C14A',hands:[[-.3,.21,.28],[.13,.36,.3]]},cup:[.1,.37,.33],look:.25},
+ {a:Math.PI-1.42,s:.96,h:{kind:'mother',skin:'#E0AE8A'},b:{robe:'#1F6B52',trim:'#F2C14A',vest:'#F6F0E2',hands:[[-.2,.3,.34],[.12,.24,.3]]},look:-.3,pour:1},
+ {a:-.98,s:.72,h:{kind:'girl',child:1,skin:'#E3B08C'},b:{robe:'#C4252A',trim:'#F2C14A',vest:'#F6F0E2',hands:[[-.26,.2,.27],[.16,.3,.33]]},look:.2}];
+const crew=[],jobs=[...SEATS.map((p,i)=>()=>{const g=new THREE.Group();g.position.set(-.1+Math.sin(p.a)*1.1,.085,-.62+Math.cos(p.a)*1.1);g.rotation.y=p.a+Math.PI;g.scale.setScalar(p.s);fam.add(g);
+   add(body(p.b),famM,g);const h=add(head(p.h),famM,g);h.position.set(0,.6,-.01);if(p.h.child)h.scale.setScalar(1.16);if(p.cup)cupIn(g,...p.cup);crew.push({g,h,p,i})}),
+ ()=>{const B=bag(),f=clay([[0,0,0,0,.004,0,.062,.062,'#E9B796',.02],[-.02,-.014,.035,.02,-.014,.035,.026,.026,'#E9B796',.03],[0,-.004,.062,0,-.006,.064,.006,.006,'#E9B796',.012]]);   // малыш спит в бесіке
+   B.add(surface(f,[-.08,-.08,-.08],[.08,.08,.09],.007*cell,(c,x,y)=>{const m=Math.max(0,1-Math.hypot(Math.abs(x)-.03,y+.016)/.02)*.4;return[c[0],c[1]*(1-m*.4),c[2]*(1-m*.4)]}));
+   for(const s of[-1,1]){line(B,f,[[s*.014,.012],[s*.024,.008],[s*.035,.012]],.0018,'#3a2018',.0005);line(B,f,[[s*.013,.024],[s*.024,.027],[s*.036,.023]],.0014,'#6b4636',0)}line(B,f,[[-.009,-.024],[0,-.0265],[.009,-.024]],.0022,'#b8524a',.0005);
+   B.add(new THREE.SphereGeometry(.069,20,14,0,Math.PI*2,0,1.62).rotateX(-.75),'#F7F3EA',new M4().makeTranslation(0,.002,-.006));
+   const m=add(B.geo(),famM,rock);m.position.set(.33,.318,0);m.quaternion.copy(qLay).premultiply(new Q4().setFromAxisAngle(new V3(1,0,0),.75));m.scale.setScalar(1.15);}];
+const hire=()=>{if(jobs.length){jobs.shift()();dirty=true;setTimeout(hire,90)}};
+addEventListener('load',()=>setTimeout(hire,900));
+function family(tm){while(jobs.length)jobs.shift()();const busy=pour>=0?ss(0,.6,pour)*(1-ss(3.6,4.5,pour)):0;
+  crew.forEach(({g,h,p,i})=>{const q=Math.sin(tm*.31+i*2.1),w=Math.sin(tm*.23+i*1.3);h.rotation.set(.1+.05*Math.sin(tm*.8+i)*(q>.2)+busy*(p.pour?.22:.1),lerp(p.look+.22*ss(-.3,.6,w)*(i%2?1:-1),p.pour?-.55:p.look*1.6,busy),.03*q);
+    g.scale.set(p.s,p.s*(1+.005*Math.sin(tm*1.5+i)),p.s);g.rotation.x=busy*(p.pour?.07:0)})}
 
 /* ───────── Солнце и цвет неба по часам ───────── */
 const LAT=48.6*Math.PI/180,DEC=20*Math.PI/180;
@@ -810,7 +932,7 @@ const CAM=[ //T, позиция, взгляд, сдвиг кадра (доля �
  [5.05,[4.8,1.9,11.2],[0,1.9,0],.2,35],[5.6,[2.2,1.6,11.4],[0,1.9,0],.2,35],
  [5.8,[0,1.35,7.5],[0,1.35,0],0,40],[5.93,[0,1.1,3.4],[0,1.3,-1],0,52],
  [6.08,[.15,.85,2.45],[0,1.95,-1.6],.16,76],[6.62,[-.1,.8,2.4],[0,2.05,-1.6],.16,76],
- [7.08,[.62,1.12,1.5],[-.5,.42,-1.05],-.17,54],[7.56,[.3,1.02,1.32],[-.5,.42,-1.05],-.17,54],
+ [7.08,[.5,1.2,1.75],[-.02,.44,-.9],-.2,63],[7.56,[.2,1.08,1.6],[-.02,.44,-.9],-.2,63],
  [7.76,[0,1.1,3.4],[0,1.3,-1],0,55],[7.94,[.9,1.25,7.2],[2.4,1.6,-1],.05,42],
  [8.16,[2.6,1.35,6.6],[7.2,1.65,-2.6],.2,38],[8.72,[4.2,1.15,6.4],[7.4,1.75,-2.6],.2,38],
  [9.2,[-3.2,.95,12.2],[0,2.5,0],.2,36],[10,[-1.4,.95,13],[0,2.6,0],.2,36]];
@@ -871,7 +993,7 @@ function frame(dt,time){
   const L=d.clone();L.y=Math.max(L.y,.12);if(hour>20)L.lerp(new V3(-.55,.62,.55),ss(20,20.6,hour));L.normalize();
   const aw=altS>0;if(aw!==wideS){wideS=aw;const c=sun.shadow.camera;c.left=c.bottom=aw?-8:-5.5;c.right=c.top=aw?8:5.5;c.updateProjectionMatrix();dirty=true}
   sun.target.position.set(aw?4.6:0,1.2,aw?-1.2:0);sun.position.copy(L).multiplyScalar(22).add(sun.target.position);sun.color.copy(S[4]);sun.intensity=S[5]*lerp(1,2.1,indoor)*(hour>19&&hour<21?.25+.75*Math.abs(hour-20):1);
-  hemi.color.copy(S[6]);hemi.intensity=S[7]*lerp(lerp(2.1,1.5,ss(7,10,hour)),lerp(.95,1.9,teaS),indoor);
+  hemi.color.copy(S[6]);hemi.intensity=S[7]*lerp(lerp(2.1,1.5,ss(7,10,hour)),lerp(1.15,2.7,teaS),indoor);
   fire.intensity=(night*15+ss(18.4,20,hour)*5)*(1+.08*Math.sin(time*7)+.05*Math.sin(time*13.3));
   wallM.emissiveIntensity=night*.17+indoor*.05;roofM.emissiveIntensity=night*.12+indoor*.05;
   scene.fog.color.copy(S[3]);groundM.color.copy(S[8]);grassM.color.copy(S[9]);
@@ -880,15 +1002,16 @@ function frame(dt,time){
   const bd=L.clone();beam.quaternion.setFromUnitVectors(UP,bd);beam.scale.set(1,Math.min(7,(TOP)/Math.max(.2,bd.y)),1);
   beamM.uniforms.uA.value=indoor*.3*(1-ss(18,19.5,hour));beamM.uniforms.uC.value.copy(S[4]);dustM.uniforms.uD.value.copy(bd);beam.visible=indoor>.01;
 
+  fire.intensity+=teaS*1.3;
   mountM.uniforms.uL.value.copy(L);mountM.uniforms.uS.value.copy(S[4]);mountM.uniforms.uA.value.copy(S[6]);mountM.uniforms.uG.value.copy(S[8]);mountM.uniforms.uH.value.copy(S[2]).lerp(S[3],lerp(.35,.2,night));mountM.uniforms.uK.value=S[5]*lerp(.36,.2,night);
 
   /* Жизнь вокруг: табун, качели, бесік, чай */
-  horses.visible=blobs.visible=indoor<.99;if(horses.visible)herd(reduced?0:time);blobM.opacity=lerp(.4,.85,ss(7,10,hour)*(1-ss(17,19.5,hour)));horseM.color.setScalar(lerp(1,.75,night));
+  blobs.visible=indoor<.99;for(const h of horseSets)h.o.visible=blobs.visible;if(blobs.visible)herd(reduced?0:time);blobM.opacity=lerp(.4,.85,ss(7,10,hour)*(1-ss(17,19.5,hour)));horseM.color.setScalar(lerp(1,.75,night));
   for(let i=0;i<4;i++){const h=dt/4;swV+=(-9.81/ROPE*Math.sin(swA)-.05*swV)*h;swA+=swV*h;rkV+=(-14*rkA-.55*rkV)*h;rkA+=rkV*h}
   if(!reduced&&Math.abs(swA)<.04&&Math.abs(swV)<.06)swV+=.012;swing.rotation.x=swA;
   rock.rotation.x=rkA;rock.position.z=rkA*.62;                  // полозья катятся, а не скользят
   const rocking=Math.abs(rkA)+Math.abs(rkV)>.004;if(altS>.05||(indoor>.5&&(rocking||pour>=0)))dirty=true;
-  if(inner.visible){for(const g of props)g.visible=t>5.3;if(tea.visible)serve(dt,reduced?0:time)}
+  if(inner.visible){for(const g of props)g.visible=t>5.3;if(tea.visible){serve(dt,reduced?0:time);family(reduced?0:time)}}
 
   /* Облака, птицы, дым, огонь */
   const day=1-ss(19,21,hour),tm=reduced?0:time;
@@ -908,7 +1031,7 @@ function frame(dt,time){
   const look=new V3(...C.l),pos=new V3(...C.p).sub(look);
   pos.applyAxisAngle(UP,yaw*(1-indoor)+cx*.05);pos.y+=cy*.12*(1-indoor)+intro0.k*2.2;pos.z+=intro0.k*7;pos.add(look);pos.y=Math.max(.35,pos.y);
   const asp=W/H,wide=clamp((mobile?1.12:1.8)/asp,1,1.95);
-  cam.aspect=asp;cam.fov=2*Math.atan(Math.tan(C.f*Math.PI/360)*lerp(wide,Math.min(wide,1.15),indoor))*180/Math.PI;
+  cam.aspect=asp;cam.fov=2*Math.atan(Math.tan(C.f*Math.PI/360)*lerp(wide,Math.min(wide,1.15+.5*teaS),indoor))*180/Math.PI;
   const intro=ss(.55,1,t);
   look.x-=L.x*1.5*indoor*(1-teaS)*(1-ss(7.5,7.6,rt));cam.position.copy(pos);cam.lookAt(look);
   if(mobile)cam.setViewOffset(W,H,0,-H*lerp(lerp(.1,.2,intro),lerp(.04,.2,teaS),indoor),W,H);else cam.setViewOffset(W,H,-W*C.s,0,W,H);
@@ -922,7 +1045,7 @@ function frame(dt,time){
   /* Текст секций и слово в небе */
   const y=scrollY;pins.forEach((el,i)=>{const enter=(tops[i][0]-y)/H,leave=(y+H-tops[i][0]-tops[i][1])/H;
     const o=(i?1-ss(.05,.5,enter):1)*(i<pins.length-1?1-ss(.02,.4,leave):1);el.style.opacity=o.toFixed(3);el.style.visibility=o<.01?'hidden':'visible'});
-  let so=0,si=0;pins.forEach((el,i)=>{if(i&&+el.style.opacity>so){so=+el.style.opacity;si=i}});shade.style.opacity=so*[0,.95,.9,.6,.8,.75,.8,.8,.75,.35][si];shade.className=si===2||si===4||si===7?'r':'';
+  let so=0,si=0;pins.forEach((el,i)=>{if(i&&+el.style.opacity>so){so=+el.style.opacity;si=i}});shade.style.opacity=so*[0,.95,.9,.6,.8,.75,.8,.95,.75,.35][si];shade.className=si===2||si===4||si===7?'r':'';
   const w=1-ss(.3,.75,t);word.style.opacity=w;word.style.visibility=w<.01?'hidden':'visible';word.style.transform=`translate3d(0,${(ss(.1,.8,t)*-14).toFixed(2)}vh,0)`;
   $('#dial').style.opacity=t>.55?1:0;$('#dot').setAttribute('transform',`rotate(${((hour-12)*15).toFixed(1)})`);
 }
@@ -975,7 +1098,7 @@ $$('header a').forEach(a=>a.onclick=e=>{e.preventDefault();const i=secs.findInde
 const navs=$$('header nav a');let cur='';
 addEventListener('scroll',()=>{const id='#'+secs[Math.min(secs.length-1,Math.floor(target()+.12))].id;if(id!==cur){cur=id;navs.forEach(a=>a.getAttribute('href')===id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}},{passive:true});
 addEventListener('resize',()=>{size();letters.forEach(l=>l.r=null)});
-$('#stage').addEventListener('webglcontextrestored',()=>{dirty=true;kerKey='';uyKey=-1});
+$('#stage').addEventListener('webglcontextrestored',()=>{bakeM();dirty=true;kerKey='';uyKey=-1});
 size();document.fonts?.ready.then(size);
 
 /* Один цикл на всё; на слабой видеокарте разрешение снижается само */
