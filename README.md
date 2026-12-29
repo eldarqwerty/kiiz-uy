@@ -16,10 +16,10 @@ A yurt is usually shown as a symbol. This site shows it as a mechanism: a house 
 - **Pour tea.** Press the button or click the samovar: the bowl slides under the tap, fills halfway and comes back.
 - **Rock the besik.** The cradle stands to the right of the dombyra.
 - **Push the swing.** The altybaqan outside is a real pendulum.
-- **Change the season.** The ornament button at the top switches between spring, summer, autumn and winter.
+- **Change the season.** The ornament button at the top switches between spring with tulips, bright summer with the sun in the sky, golden autumn with cranes, leaves and tumbleweed, and snowy winter.
 - **Make your own pattern.** The same panel offers two colours and four ornaments, and saves the finished yurt as a picture.
 - **Meet the caravan.** Camels bring the dismantled yurt. They walk only while you scroll.
-- **Turn the sound on.** The speaker button adds wind, larks, sheep, tea on the boil, the creak of the swing, crickets and a fire. All of it is synthesised in the browser.
+- **Turn the sound on.** The speaker button adds wind, larks, sheep, children laughing, a quiet dombyra by the swing, tea on the boil, the creak of the swing, crickets and a fire. All of it is synthesised in the browser.
 - **Scroll back up.** Everything comes apart in reverse order.
 
 | | |
@@ -56,7 +56,7 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **Camels, sheep and the tazy dog share one 80 KB file.** They are made in Blender with the same scripts and have no textures: colour and soft shading are stored in the vertices. The model files load after the page has opened, and the site works without them. A shader does the walking, galloping and running.
 
-**The seasons are three numbers.** They change the grass, the snow and the sky in the shaders, so switching rebuilds nothing.
+**The seasons are three numbers.** They change the grass, light, clouds, snow and sky in the shaders, so switching rebuilds nothing. In summer the sun is drawn in the north so that it is in view, which is artistic licence. Inside the yurt its position is calculated.
 
 **Only what you can see is drawn.** The grass is split into sectors, and those behind the camera are skipped. Inside the yurt the steppe is not drawn at all. The ground fills half the screen, so it takes its large patches and cloud shadows from the vertices instead of computing them for every pixel.
 
