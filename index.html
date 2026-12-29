@@ -695,7 +695,8 @@ for(const s of[-1,1]){rod([s*.5,0,0],[s*.42,-ROPE,-.0],.014,M.rope,swing);const 
 add(new THREE.BoxGeometry(.98,.045,.3),M.wood2,swing).position.y=-ROPE;
 add(new THREE.BoxGeometry(.72,.035,.28),std({map:beltTex,roughness:1}),swing).position.y=-ROPE+.035;
 const PERIOD=2*Math.PI*Math.sqrt(ROPE/9.81);let swA=.05,swV=0;
-const push=()=>{swV+=(swV>=0?1:-1)*.75;swV=clamp(swV,-1.7,1.7)};
+const SWMAX=.75,swTop=()=>Math.sqrt(Math.max(0,2*9.81/ROPE*(Math.cos(swA)-Math.cos(SWMAX))));      // быстрее нельзя: иначе качели уйдут выше предела
+const push=()=>{const v=swTop();swV=clamp(swV+(swV>=0?1:-1)*.75,-v,v)};
 const hitBox=(p,w,h,d,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({visible:false}));o.position.set(x,y,z);p.add(o);return o};
 const hitSwing=hitBox(swing,1.3,2.6,.6,0,-1.35,0);
 
@@ -968,7 +969,7 @@ person(youth,5.55,-.02,-.35,2.2,{fold:1,robe:'#23456f',trim:'#E8C878',hands:[[-.
 const hire2=()=>{if(jobs.length){setTimeout(hire2,200);return}if(yjobs.length){yjobs.shift()();dirty=true;setTimeout(hire2,110)}};addEventListener('load',()=>setTimeout(hire2,1900));
 function party(tm,on,dt){youth.visible=riders.visible=on;if(!on)return;while(yjobs.length)yjobs.shift()();
   const E=swV*swV/2+9.81/ROPE*(1-Math.cos(swA)),want=9.81/ROPE*(1-Math.cos(.36));if(E<want&&!reduced)swV+=Math.sign(swV||1)*.16*dt;                      // джигит сам поддерживает размах
-  pals.forEach(({g,k,ry,ride},i)=>{k.rotation.set(ride?-swA*.35:.03+.06*Math.sin(tm*1.9+i),ride?.25*Math.sin(tm*.4+i*2):.2*Math.sin(tm*.5+i*1.7),.05*Math.sin(tm*1.9+i));if(!ride){g.rotation.z=.025*Math.sin(tm*1.9+i);g.rotation.y=ry+.04*Math.sin(tm*.7+i)}})}
+  pals.forEach(({g,k,ry,ride},i)=>{k.rotation.set(ride?clamp(-swA*.35,-.3,.3):.03+.06*Math.sin(tm*1.9+i),ride?.25*Math.sin(tm*.4+i*2):.2*Math.sin(tm*.5+i*1.7),.05*Math.sin(tm*1.9+i));if(!ride){g.rotation.z=.025*Math.sin(tm*1.9+i);g.rotation.y=ry+.04*Math.sin(tm*.7+i)}})}
 
 /* ───────── Солнце и цвет неба по часам ───────── */
 const LAT=48.6*Math.PI/180,DEC=20*Math.PI/180;
@@ -1075,7 +1076,7 @@ function frame(dt,time){
 
   /* Жизнь вокруг: табун, качели, бесік, чай */
   blobs.visible=indoor<.99;blobs.visible=herdReady&&blobs.visible;for(const h of horseSets)for(const o of h.os)o.visible=blobs.visible;if(blobs.visible)herd(reduced?0:time);blobM.opacity=lerp(.4,.85,ss(7,10,hour)*(1-ss(17,19.5,hour)));for(const m of horseMs)m.color.setScalar(lerp(1,.75,night));party(reduced?0:time,rt<1||rt>7.85,dt);
-  for(let i=0;i<4;i++){const h=dt/4;swV+=(-9.81/ROPE*Math.sin(swA)-.05*swV)*h;swA+=swV*h;rkV+=(-14*rkA-.55*rkV)*h;rkA+=rkV*h}
+  for(let i=0;i<4;i++){const h=dt/4;swV+=(-9.81/ROPE*Math.sin(swA)-.05*swV)*h;swA=clamp(swA+swV*h,-SWMAX,SWMAX);rkV+=(-14*rkA-.55*rkV)*h;rkA+=rkV*h}
   if(!reduced&&Math.abs(swA)<.04&&Math.abs(swV)<.06)swV+=.012;swing.rotation.x=swA;
   rock.rotation.x=rkA;rock.position.z=rkA*.62;                  // полозья катятся, а не скользят
   const rocking=Math.abs(rkA)+Math.abs(rkV)>.004;if(altS>.05||(indoor>.5&&(rocking||pour>=0)))dirty=true;
