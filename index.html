@@ -53,14 +53,21 @@ header nav a[aria-current]{background-size:100% 1.5px}
 #lang button::after{content:'';position:absolute;inset:-5px 0}
 #lang button[aria-pressed=true]{color:#12305f}
 @media(hover:hover){#lang button:not([aria-pressed=true]):hover{color:#fff}}
+#snd{flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:#0b1c3f59;box-shadow:inset 0 0 0 1px #ffffff2e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);cursor:pointer;transition:background .2s,color .2s}
+#snd[hidden],#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}#snd[aria-pressed=true]{background:var(--felt);color:#12305f}
+@media(hover:hover){#snd[aria-pressed=false]:hover{background:#0b1c3f99}}
+#snd+#lang{margin-left:-14px}
 #no3d{display:none}
 .no3d #no3d{display:block;margin:0;padding:92px var(--pad) 0;font-weight:600}
 .no3d #word{position:static;font-size:min(20vw,30vh);line-height:1.15;padding-top:72px}.no3d #sky{background:linear-gradient(var(--top),#12305f)}.no3d #no3d{padding-top:24px}.no3d #lang{margin-left:auto}.no3d #top .pin{padding-top:20px}
 .no3d section{height:auto!important}.no3d .pin{position:static;height:auto;padding-top:32px;padding-bottom:32px}.no3d .txt{margin:0;max-width:none}
-.no3d .btn,.no3d .ctl,.no3d header nav,.no3d #dial,.no3d #stage{display:none}
+.no3d .btn,.no3d .ctl,.no3d header nav,.no3d #snd,.no3d #dial,.no3d #stage{display:none}
 .mark{font-weight:800;font-size:19px;font-variation-settings:'FLAR' 100,'VOLM' 100}
 @media(max-width:1000px){header{gap:18px}header nav{gap:18px}}
-@media(max-width:820px){header nav{display:none}#lang{margin-left:auto}}
+@media(max-width:820px){header{gap:10px}header nav{display:none}#snd{margin-left:auto}#snd+#lang{margin-left:0}#snd[hidden]+#lang{margin-left:auto}}
+.mark{white-space:nowrap}
+@media(max-width:360px){header{gap:8px}#lang{grid-template-columns:repeat(3,42px)}#lang::before{width:42px}}
+@media(min-width:821px) and (max-width:940px){header,header nav{gap:13px}#snd+#lang{margin-left:-5px}}
 </style>
 <a class="vh" href="#kerege" data-i="skip">К содержанию</a>
 <div id="sky"></div><div id="shade"></div>
@@ -69,6 +76,7 @@ header nav a[aria-current]{background-size:100% 1.5px}
   <nav aria-label="Разделы">
     <a href="#kerege">Кереге</a><a href="#shanyraq">Шаңырақ</a><a href="#uyq">Уық</a><a href="#kiiz" data-i="n5">Войлок</a><a href="#inside" data-i="n6">Внутри</a><a href="#tea" data-i="n7">Чай</a><a href="#alty">Алтыбақан</a>
   </nav>
+  <button id="snd" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
   <div id="lang" role="group" aria-label="Тіл / Язык / Language"><button data-l="kk" lang="kk" aria-label="Қазақша">Қаз</button><button data-l="ru" lang="ru" aria-label="Русский">Рус</button><button data-l="en" lang="en" aria-label="English">Eng</button></div>
 </header>
 
@@ -1093,6 +1101,8 @@ function frame(dt,time){
   meteorAt(time,night);
   strings.forEach(s=>{s.a*=Math.exp(-dt*2.6);s.o.position.x=s.x+Math.sin(time*170)*s.a*.004});
 
+  listen(dt,{hour,indoor,teaS,altS,rt,t});
+
   /* Камера */
   cx=lerp(cx,px,1-Math.exp(-dt*3));cy=lerp(cy,py,1-Math.exp(-dt*3));
   if(!drag){yaw+=yawV*dt;yawV*=Math.exp(-dt*2.6);yaw*=Math.exp(-dt*.25*(1-indoor)-(indoor*3*dt))}
@@ -1120,6 +1130,43 @@ function frame(dt,time){
 }
 let lastS=-9,lastH=-9,wideS=false;
 
+/* ───────── Звук степи: всё синтезируется, записей нет. Молчит, пока не нажмут кнопку в шапке ───────── */
+let snd=null,sndOn=false;
+const loopBuf=(sec,fill)=>{const sr=ac.sampleRate,n=sr*sec|0,x=sr*.25|0,b=ac.createBuffer(1,n,sr),d=b.getChannelData(0),q=new Float32Array(n+x);fill(q,sr);for(let i=0;i<n;i++)d[i]=i<x?q[i]*Math.sqrt(i/x)+q[n+i]*Math.sqrt(1-i/x):q[i];return b};   // конец перетекает в начало без щелчка
+const RW=()=>Math.random()*2-1;
+function soundscape(){audio();const master=ac.createGain(),lim=ac.createDynamicsCompressor();master.gain.value=0;lim.threshold.value=-14;lim.ratio.value=6;master.connect(lim).connect(ac.destination);
+  const pink=loopBuf(7,q=>{let a=0,b=0,c=0;for(let i=0;i<q.length;i++){const w=RW();a=.99765*a+w*.099;b=.963*b+w*.2965;c=.57*c+w*1.0527;q[i]=(a+b+c+w*.1848)*.16}});
+  const layer=(buf,type,freq,Q=.7)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;s.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=Q;g.gain.value=0;s.connect(f).connect(g).connect(master);s.start(0,Math.random()*3);return{f,g:g.gain}};
+  const cricket=loopBuf(6,(q,sr)=>{for(const[f,rate,off,v]of[[4350,2.1,0,.5],[4720,1.63,.31,.3],[3980,2.6,.6,.22]])for(let i=0;i<q.length;i++){const t=i/sr,u=(t*rate+off)%1;if(u<.42){const k=u/.42*4,p=k%1;q[i]+=v*Math.sin(6.28318*f*t)*Math.pow(Math.sin(Math.PI*p),2)*Math.sin(Math.PI*Math.min(1,u/.42))}}});
+  const crackle=loopBuf(6,(q,sr)=>{for(let k=0;k<74;k++){const at=Math.random()*(q.length-2600)|0,v=.12+Math.pow(Math.random(),4)*.9,n=60+Math.random()*500|0;let y=0;for(let i=0;i<n*4;i++){y=y*.35+RW()*.65;q[at+i]+=y*v*Math.exp(-i/n*2.2)}}});
+  const boil=loopBuf(5,(q,sr)=>{for(let k=0;k<150;k++){const at=Math.random()*(q.length-5000)|0,f=260+Math.random()*520,v=.1+Math.random()*.25,n=sr*(.025+Math.random()*.05)|0;let ph=0;for(let i=0;i<n;i++){ph+=6.28318*f*(1+i/n*.7)/sr;q[at+i]+=Math.sin(ph)*v*Math.sin(Math.PI*i/n)}}});
+  return{master,pink,wind:layer(pink,'lowpass',380),grass:layer(pink,'bandpass',3600,.6),river:layer(pink,'bandpass',1150,.8),night:layer(cricket,'highpass',2500),fire:layer(crackle,'highpass',700),glow:layer(pink,'lowpass',150),boil:layer(boil,'lowpass',1400),next:{bird:0,horse:3,dom:1,phrase:0},t:0,sw:0,rk:0,step:0}}
+const env1=(g,t,a,v,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+const voice=(node,pan=0)=>{const g=ac.createGain(),p=ac.createStereoPanner();p.pan.value=clamp(pan,-1,1);node.connect(g).connect(p).connect(snd.master);return g};
+const burst=(t,len,type,f,Q,v,pan,a=.004)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter();s.buffer=snd.pink;b.type=type;b.frequency.value=f;b.Q.value=Q;s.connect(b);const g=voice(b,pan);env1(g,t,a,v,len);s.start(t,Math.random()*5,len+a+.1);return{b,g}};
+/* Жаворонок: быстрая цепочка свистов */
+function lark(v){const t0=ac.currentTime+.05,pan=RW()*.8,n=5+Math.random()*12|0,o=ac.createOscillator(),g=voice(o,pan);let t=t0;g.gain.value=0;for(let i=0;i<n;i++){const f=2900+Math.random()*2100,l=.045+Math.random()*.075;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(.75+Math.random()*.6),t+l);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*(.5+Math.random()*.5),t+l*.3);g.gain.linearRampToValueAtTime(0,t+l);t+=l+.012+Math.random()*.05}o.start(t0);o.stop(t+.05)}
+/* Конь фыркает: шум, который дрожит вместе с губами */
+function snort(v,pan){const t=ac.currentTime+.05,l=.55+Math.random()*.35,{b,g}=burst(t,l,'bandpass',620,.9,v,pan,.05),o=ac.createOscillator(),m=ac.createGain();b.frequency.linearRampToValueAtTime(330,t+l);o.type='triangle';o.frequency.setValueAtTime(27,t);o.frequency.linearRampToValueAtTime(17,t+l);m.gain.value=v*.75;o.connect(m).connect(g.gain);o.start(t+.08);o.stop(t+l*.72)}
+/* Дерево и верёвка скрипят в верхней точке, где качели меняют направление */
+function creak(v,pan,f=210){const t=ac.currentTime+.01,l=.2+Math.random()*.16,o=ac.createOscillator(),b=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(f*(.9+Math.random()*.2),t);o.frequency.linearRampToValueAtTime(f*(1.25+Math.random()*.3),t+l*.6);o.frequency.linearRampToValueAtTime(f,t+l);b.type='bandpass';b.frequency.value=f*5.2;b.Q.value=5;o.connect(b);const g=voice(b,pan);env1(g,t,l*.35,v,l*.65);o.start(t);o.stop(t+l+.05)}
+const knock=(v,pan=0)=>{const t=ac.currentTime+.005;burst(t,.07,'bandpass',760+Math.random()*420,6,v*3,pan,.002);burst(t,.05,'lowpass',240,1,v*1.5,pan,.002)};
+/* Каждый кадр: какие звуки слышны из этой сцены */
+function listen(dt,{hour,indoor,teaS,altS,rt,t}){if(!snd||!sndOn||ac.state!=='running')return;const now=ac.currentTime,out=1-indoor,day=ss(6,7,hour)*(1-ss(18,19.4,hour)),S=snd,tm=now;S.t+=dt;
+  if(S.t>.1){S.t=0;const gust=Math.pow(.5+.5*Math.sin(tm*.42+Math.sin(tm*.23)*1.7),2),to=(l,v)=>l.g.setTargetAtTime(v,now,.35),up=ss(3.8,4.7,rt)*(1-ss(4.7,5.4,rt)),nt=ss(18.6,20.8,hour);
+    to(S.wind,lerp(.16+gust*.3+up*.1,.07+gust*.05,indoor));S.wind.f.frequency.setTargetAtTime(lerp(300+gust*420,190,indoor),now,.5);
+    to(S.grass,out*(.022+gust*.085));to(S.river,out*(.012+up*.03));to(S.night,nt*lerp(.05,.012,indoor));
+    const lit=ss(18.6,20.4,hour)*ss(7.95,9.1,rt);to(S.fire,lit*.5);to(S.glow,lit*.35);to(S.boil,teaS*.3+indoor*.06)}
+  const N=S.next,every=(k,a,b,f)=>{N[k]-=dt;if(N[k]<=0){N[k]=a+Math.random()*(b-a);f()}};
+  if(day*out>.4)every('bird',1.6,6,()=>lark(.028*day));
+  if(out>.6)every('horse',7,18,()=>snort(altS>.5?.3:.13,altS>.5?.6:-.5+Math.random()));
+  if(altS>.4)every('dom',.1,.1,()=>{const steps=[0,3,5,7,10,7,5,3],i=N.phrase++,rest=i%16>12;N.dom=rest?.5:i%4===3?.42:.21;if(!rest){pluck(semi(steps[(i*3+(i>>3))%8]+5),0,1,.11*altS);pluck(D3,.01,0,.07*altS)}});
+  const sw=Math.sign(swV);if(sw!==S.sw){if(S.sw&&altS>.2&&Math.abs(swA)>.1)creak(.05+.1*Math.abs(swA),.35);S.sw=sw}
+  const rk=Math.sign(rkA);if(rk!==S.rk){if(S.rk&&indoor>.8&&Math.abs(rkV)>.12)knock(.05+.08*Math.abs(rkV),.5);S.rk=rk}
+  const step=t>1.9&&t<5.4?Math.floor(t*22):0;if(step!==S.step){if(step>S.step&&S.step&&t<4.66)knock(.09+Math.random()*.07,RW()*.5);S.step=step}}
+const sndEl=$('#snd'),sndText=()=>{const s=sndOn?pick('Выключить звук степи','Turn the steppe sound off','Дала дыбысын өшіру'):pick('Включить звук степи','Turn the steppe sound on','Дала дыбысын қосу');sndEl.setAttribute('aria-label',pick('Звук степи','Steppe sound','Дала дыбысы'));sndEl.title=s};
+const sound=on=>{sndOn=on;sndEl.setAttribute('aria-pressed',on);try{localStorage.setItem('yurt-sound',on?1:0)}catch{}if(on){audio();snd??=soundscape()}if(snd){const g=snd.master.gain,n=ac.currentTime;g.cancelScheduledValues(n);g.setTargetAtTime(on?.9:0,n,on?.5:.12)}sndText()};
+
 /* ───────── Управление ───────── */
 const hourEl=$('#hour'),openEl=$('#open'),word=$('#word'),shade=$('#shade');
 const pick=(ru,en,kk)=>({ru,en,kk})[document.documentElement.lang],num=(v,n)=>v.toFixed(n).replace('.',pick(',','.',','));
@@ -1130,7 +1177,11 @@ function openText(){const w=lerp(FOLD,cellW,openEl.value/100),h=Math.sqrt(SLAT*S
   const a=num(w*N,2),b=num(h*K,2),s=pick(`Одно звено в модели: ширина ${a} м, высота ${b} м`,`One section in this model: ${a} m wide, ${b} m high`,`Модельдегі бір қанат: ені ${a} м, биіктігі ${b} м`);
   const p=num(PERIOD,1);$('#period').textContent=pick(`Туда и обратно за ${p} секунды. Время почти не зависит от силы толчка, только от длины верёвок: как у маятника.`,`There and back in ${p} seconds. The time hardly depends on how hard you push, only on the length of the ropes, like a pendulum.`,`Барып-қайтуы ${p} секунд. Бұл уақыт итеру күшіне емес, маятник сияқты арқанның ұзындығына байланысты.`);$('#openOut').textContent=s;openEl.setAttribute('aria-valuetext',s)}
 openEl.oninput=()=>{openU=openEl.value/100;openText()};hourEl.oninput=()=>{hourU=+hourEl.value};
-addEventListener('langchange2',()=>{hShown='';openText()});openText();
+addEventListener('langchange2',()=>{hShown='';openText();sndText()});openText();
+sndEl.hidden=false;sndText();sndEl.onclick=()=>sound(!sndOn);
+/* Звук был включён в прошлый раз: браузер разрешает начать его только после первого касания */
+{let was=0;try{was=+localStorage.getItem('yurt-sound')}catch{}if(was)addEventListener('click',e=>{if(!sndOn&&!e.target.closest('#snd'))sound(true)},{once:true})}
+addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
 let drag=null;
 const ray=new THREE.Raycaster(),nd=new THREE.Vector2();

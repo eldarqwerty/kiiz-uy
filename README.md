@@ -16,6 +16,7 @@ A yurt is usually shown as a symbol. This site shows it as a mechanism: a house 
 - **Pour tea.** Press the button or click the samovar: the bowl slides under the tap, fills halfway and comes back.
 - **Rock the besik.** The cradle stands to the right of the dombyra.
 - **Push the swing.** The altybaqan outside is a real pendulum.
+- **Turn the sound on.** The speaker button at the top adds wind, larks, tea on the boil, the creak of the swing, crickets and a fire. All of it is synthesised in the browser.
 - **Scroll back up.** Everything comes apart in reverse order.
 
 | | |
