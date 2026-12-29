@@ -44,7 +44,7 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **The sun is where it should be.** Its height and direction are calculated for 48.6° N, the latitude of Ulytau, on a summer day. The patch of light inside is not painted: it is the actual shadow of the roof ring.
 
-**The family and the young people by the swing are formulas.** Each person is a set of rounded capsules blended into one distance function, which the browser turns into a mesh (surface nets), one by one, after the page has opened.
+**The family and the young people by the swing are formulas.** Each person is a set of rounded capsules blended into one distance function. The script [`people.mjs`](models/src/people.mjs) turns it into a mesh in advance and simplifies it, keeping detail in faces and folds. The file is 650 KB.
 
 **The mountains are baked once.** The relief is a ridged noise function. The graphics card computes its fine detail a single time and stores it as a normal map, so rock and snow stay cheap to draw.
 
@@ -54,23 +54,25 @@ The wall bends from a flat bundle into a circle at the same time. It is made of 
 
 **The horses are one Blender model.** The body is sculpted by formula, then Blender reduces it from 438,000 triangles to 11,000 and keeps the fine relief in a normal map. The file is 650 KB. A shader walks the legs, bends the neck to the grass and swings the tail, so the whole herd shares one mesh. The scripts are in [`models/src`](models/src).
 
-**Camels, sheep, the tazy dog, riders and children share one 196 KB file.** They are made in Blender with the same scripts and have no textures: colour and soft shading are stored in the vertices. The file loads after the page has opened, and the site works without it. A shader does the walking, galloping and running.
+**Camels, sheep and the tazy dog share one 80 KB file.** They are made in Blender with the same scripts and have no textures: colour and soft shading are stored in the vertices. The model files load after the page has opened, and the site works without them. A shader does the walking, galloping and running.
 
 **The seasons are three numbers.** They change the grass, the snow and the sky in the shaders, so switching rebuilds nothing.
 
-**Only what you can see is drawn.** The grass is split into sectors, and those behind the camera are skipped. Inside the yurt the steppe is not drawn at all.
+**Only what you can see is drawn.** The grass is split into sectors, and those behind the camera are skipped. Inside the yurt the steppe is not drawn at all. The ground fills half the screen, so it takes its large patches and cloud shadows from the vertices instead of computing them for every pixel.
 
 **The steppe shares one map of colour.** The ground, every blade of grass and the cloud shadows read the same noise, so patches of green and dry grass match up. The path, the hearth and the ground under the swing are worn bare.
 
-**The rest is generated in code.** Apart from the two model files there are no ready-made assets: no photos and no sound recordings. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
+**The rest is generated in code.** Apart from the three model files there are no ready-made assets: no photos and no sound recordings. The ornament is drawn on a canvas with Bézier curves, the clouds are blurred circles, and the dombyra is synthesised from noise with the Karplus–Strong algorithm.
 
-**It lowers its own resolution when a device is slow.** An early version, before the herd, the mountains and the tea, held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws more and has not been measured on a real phone yet.
+**New scenes do not start with a stutter.** Shaders are compiled in the background, and models are sent to the graphics card in advance, in small portions.
+
+**It lightens itself when a device is slow.** If frames run late, it lowers resolution and grass step by step. If that does not help, it stops. An early version, before the herd, the mountains and the tea, held 60 fps at 3360 × 1744 on the one laptop where it was measured. The current one draws more and has not been measured on a real phone yet.
 
 **It still reads without 3D.** If WebGL or the CDN is unavailable, the page shows the full text without the scene.
 
 ## Run it
 
-The site is `index.html` plus two model files, with no build step. You need an internet connection, because the libraries and the font load from a CDN.
+The site is `index.html` plus three model files, with no build step. You need an internet connection, because the libraries and the font load from a CDN.
 
 ```bash
 git clone https://github.com/eldarqwerty/kiiz-uy.git

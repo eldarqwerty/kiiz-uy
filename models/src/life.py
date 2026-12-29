@@ -1,6 +1,6 @@
 # Собирает ../life.bin: верблюд, поклажа, тазы, овца, всадники, дети. Запуск: python life.py
 import warnings;warnings.simplefilter('ignore')
-import os,sys,json,math,struct,time,numpy as np,bpy
+import os,sys,gzip,json,math,struct,time,numpy as np,bpy
 import sculpt as S
 HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.path.join(HERE,'..','life.bin');t0=time.time()
 def hexc(h,m=0):
@@ -61,6 +61,18 @@ class Boxes:
         for i in range(seg):s.tube(p[i],p[(i+1)%seg],r,col,5)
         return c,u,w
     def done(s,name):return name,np.array(s.v,np.float32),np.array(s.n,np.float32),np.array(s.c),np.array(s.q)
+def balls(m,L):
+    """Глаза и нос: гладкие шарики поверх лепки. x, y, z, радиусы по осям, цвет"""
+    name,V,N,K,Q=m;V,N,K,Q=[V],[N],[K],[Q];b=len(V[0]);seg,rg=9,6
+    for x,y,z,a,h,c,col in L:
+        P=np.array([(math.sin(t)*math.cos(u),math.cos(t),math.sin(t)*math.sin(u)) for t in np.linspace(0,math.pi,rg+1) for u in np.linspace(0,2*math.pi,seg+1)])
+        q=np.array([t for i in range(rg) for j in range(seg) for t in((i*(seg+1)+j,i*(seg+1)+j+1,(i+1)*(seg+1)+j),(i*(seg+1)+j+1,(i+1)*(seg+1)+j+1,(i+1)*(seg+1)+j))])
+        n=P/np.array([a,h,c]);n/=np.linalg.norm(n,axis=1,keepdims=True);V.append((P*np.array([a,h,c])+np.array([x,y,z])).astype(np.float32));N.append(n);K.append(np.repeat(np.array(col)[None],len(P),0));Q.append(q+b);b+=len(P)
+    return name,np.concatenate(V),np.concatenate(N),np.concatenate(K),np.concatenate(Q)
+def eyes(x,y,z,r,iris,k=1.):
+    o=[]
+    for s in(-1,1):o+=[(x,y,s*z,r,r*k,r*.62,iris),(x+r*.12,y,s*(z+r*.3),r*.62,r*.66,r*.44,hexc('#0c0806')),(x+r*.42,y+r*.42,s*(z+r*.62),r*.2,r*.2,r*.14,hexc('#ffffff'))]
+    return o
 bpy.ops.wm.read_factory_settings(use_empty=True);R=[]
 want=sys.argv[1:]
 def put(name,fn):
@@ -76,7 +88,8 @@ def camel():
     c+=both([(.5,1.3,.18,.5,1.0,.2,.17,.11,.1,1.,sd),(.5,1.0,.2,.5,.7,.19,.12,.07,.06,1.,wl),(.5,.7,.19,.5,.62,.19,.075,.07,.04,1.,sd),(.5,.62,.19,.5,.2,.19,.052,.045,.04,1.,sd),(.5,.17,.19,.53,.06,.19,.052,.06,.04,1.,sd),(.5,.03,.19,.6,.03,.19,.085,.08,.04,1.,sd),
       (-.62,1.36,.15,-.58,1.02,.2,.23,.15,.12,1.,sd),(-.58,1.02,.2,-.74,.74,.18,.13,.066,.07,1.,sd),(-.74,.74,.18,-.73,.62,.18,.07,.058,.04,1.,sd),(-.73,.62,.18,-.68,.2,.18,.05,.043,.04,1.,sd),(-.68,.17,.18,-.65,.06,.18,.05,.058,.04,1.,sd),(-.68,.03,.18,-.58,.03,.18,.083,.078,.04,1.,sd),
       (1.38,2.12,.075,1.35,2.18,.1,.025,.014,.02,1.,wl),(1.57,2.085,.07,1.585,2.08,.074,.02,.019,.008,1.,dk),(1.54,2.112,.066,1.61,2.108,.068,.014,.012,.012,1.,wl),(1.805,1.925,.03,1.815,1.918,.032,.011,.008,.006,1.,dk)])
-    return sculpt('camel',c,[(1.84,1.885,0,1.72,1.9,.05,.005,.004,.006)],(-1.06,-.06,-.48),(1.96,2.28,.48),.0135,3400,soft=.02)
+    m=sculpt('camel',c,[(1.84,1.885,0,1.72,1.9,.05,.005,.004,.006)],(-1.06,-.06,-.48),(1.96,2.28,.48),.0135,3600,soft=.02)
+    return balls(m,eyes(1.578,2.072,.083,.021,hexc('#3b2212')))
 # ── Поклажа: сложенная кереге, войлок, уыки, сундук и шаңырақ
 rd=hexc('#b4231f');rd2=hexc('#8e1a18');fe=hexc('#ece5d5');fe2=hexc('#b9ab8c');rp=hexc('#d8c9a4');bl=hexc('#1e4f8f');gd=hexc('#f2c14a')
 def blanket(b):
@@ -119,7 +132,8 @@ def tazy():
     c+=both([(.21,.52,.055,.17,.4,.07,.065,.036,.04,1.,tz),(.17,.4,.07,.2,.23,.065,.034,.022,.03,1.,tz),(.2,.23,.065,.19,.07,.065,.02,.016,.02,1.,tz),(.19,.045,.065,.235,.022,.065,.02,.02,.02,1.,tw),
       (-.25,.53,.06,-.18,.38,.075,.08,.046,.05,1.,tz),(-.18,.38,.075,-.34,.245,.07,.042,.02,.03,1.,tz),(-.34,.245,.07,-.305,.07,.07,.02,.016,.02,1.,tz),(-.305,.045,.07,-.26,.022,.07,.02,.02,.02,1.,tw),
       (.42,.815,.035,.395,.71,.068,.018,.03,.015,1.6,tw),(.505,.8,.032,.508,.799,.033,.009,.009,.004,1.,tb)])
-    return sculpt('tazy',c,[],(-.7,-.02,-.16),(.7,.9,.16),.0075,1500,soft=.012)
+    m=sculpt('tazy',c,[],(-.7,-.02,-.16),(.7,.9,.16),.0065,2200,soft=.012)
+    return balls(m,eyes(.508,.8,.0335,.0125,hexc('#7a4a1e'))+[(.655,.745,0,.013,.012,.014,hexc('#120c0b'))])
 # ── Курдючная овца
 sw=hexc('#ffffff',1);sh=hexc('#3a2a20')
 def sheep():
@@ -127,48 +141,16 @@ def sheep():
     c+=both([(.2,.4,.09,.2,.22,.1,.07,.032,.04,1.,sh),(.2,.22,.1,.2,.05,.1,.026,.022,.02,1.,sh),(.2,.03,.1,.215,.02,.1,.027,.028,.01,1.,tb),(-.24,.42,.1,-.27,.24,.11,.085,.034,.04,1.,sh),(-.27,.24,.11,-.25,.05,.11,.026,.022,.02,1.,sh),(-.25,.03,.11,-.235,.02,.11,.027,.028,.01,1.,tb),
       (.5,.735,.06,.47,.68,.125,.022,.02,.015,1.,sh),(.575,.73,.048,.578,.729,.05,.011,.011,.004,1.,tb)])
     def bump(P):
-        x,y,z=P.T;w=np.clip((y-.3)/.08,0,1)*np.clip((.47-x)/.05,0,1);return w*.013*(np.sin(x*62+np.sin(y*41)*1.5)*np.sin(y*57+z*13)*np.sin(z*66+np.sin(x*37)))
-    return parts('sheep',c,(-.66,-.02,-.3),(.76,.88,.3),.0085,1300,bump)
-# ── Люди: голова общая
-sk=hexc('#d9a27c');hr=hexc('#17100d');bt=hexc('#3a2015')
-def rgb(v,m=0):return hexc(v,m)
-def headc(x,y,k=1,hat='#ffffff',girl=0):
-    H=hexc(hat,1);f=lambda a,b,cc,d,e,g,r,q,kk,fl,col:(x+a*k,y+b*k,cc*k,x+d*k,y+e*k,g*k,r*k,q*k,kk*k,fl,col)
-    c=[f(0,-.05,0,.0,.05,0,.05,.046,.03,1.,sk),f(0,.15,0,.005,.155,0,.09,.09,.03,1.08,sk),f(.03,.09,0,.035,.08,0,.06,.05,.05,1.,sk),f(.092,.13,0,.1,.112,0,.012,.014,.014,1.,sk),f(-.02,.16,0,-.02,.17,0,.093,.093,.015,1.05,hr),
-      f(-.008,.218,0,-.008,.24,0,.103,.09,.012,1.02,H)]
-    for s in(-1,1):c+=[f(.082,.142,s*.033,.083,.142,s*.034,.0125,.0125,.004,1.,hr),f(.0,.13,s*.088,.0,.145,s*.088,.016,.016,.01,1.,sk)]
-    if girl:
-        for s in(-1,1):c+=[f(-.05,.1,s*.06,-.05,-.22,s*.08,.022,.014,.02,1.,hr)]
-        c+=[f(0,.29,0,-.02,.37,0,.012,.02,.012,1.,fe)]
-    return c
-rb=hexc('#ffffff',1)
-def rider(name,girl):
-    c=[(.02,1.46,0,.03,1.6,0,.16,.145,.07,.95,rb),(.03,1.6,0,.1,1.88,0,.14,.15,.08,.85,rb),(.1,1.93,-.12,.1,1.93,.12,.07,.07,.06,1.,rb),(-.14,1.44,0,.2,1.43,0,.075,.075,.05,.42,rd),(.24,1.44,0,.25,1.5,0,.04,.045,.03,1.,rd2),(-.17,1.46,0,-.2,1.5,0,.05,.05,.03,.6,rd2),
-      (.025,1.585,-.115,.025,1.585,.115,.06,.06,.012,1.,gd)]
-    c+=both([(.03,1.45,.1,.27,1.2,.3,.1,.075,.06,1.,rb if girl else rgb('#2b2f45')),(.27,1.2,.3,.12,.9,.33,.068,.05,.03,1.,bt),(.12,.88,.33,.25,.83,.34,.045,.032,.03,1.,bt)])
-    arms=[(-1,(.44,1.53,-.07)),(1,(.44,1.53,.07))]
-    if girl:arms[1]=(1,(.12,2.3,.34))
-    for s,h in arms:
-        up=h[1]>2;e=(.12,2.02,.42) if up else(.12,1.66,s*.27);c+=[(.1,1.92,s*.17,*e,.062,.05,.04,1.,rb),(*e,h[0]-.03,h[1],h[2],.05,.038,.03,1.,fe if girl else rb),(h[0]-.02,h[1],h[2],h[0]+.02,h[1]+.01,h[2],.032,.028,.012,1.,sk)]
-        if up:c+=[(.12,2.28,.34,-.02,2.62,.4,.013,.011,.006,1.,bt),(-.02,2.62,.4,-.34,2.56,.42,.01,.009,.006,1.,bt)]
-    c+=headc(.115,2.02,1,'#b4231f' if girl else '#6b4a2b',girl)
-    return parts(name,c,(-.44,.76,-.52),(.56,2.72,.52),.0095,1700)
-def kid(name,low):
-    v=rgb('#ffffff',1);p=rgb('#2b2f45');w=fe
-    if not low:
-        c=[(0,.56,0,.0,.66,0,.1,.095,.04,.85,p),(0,.64,0,.02,.84,0,.1,.105,.05,.85,v),(.02,.87,-.08,.02,.87,.08,.05,.05,.04,1.,v),(.01,.645,-.07,.01,.645,.07,.05,.05,.01,1.,gd)]
-        c+=both([(0,.56,.06,.0,.3,.075,.072,.052,.04,1.,p),(0,.3,.075,0,.1,.075,.048,.042,.02,1.,bt),(0,.05,.075,.09,.035,.078,.04,.034,.03,1.,bt),(.02,.86,.12,.0,.68,.2,.046,.038,.03,1.,w),(.0,.68,.2,.1,.56,.2,.036,.03,.02,1.,w),(.1,.56,.2,.125,.54,.2,.025,.022,.01,1.,sk)])
-        return parts(name,c+headc(.03,.94,.92),(-.2,-.02,-.3),(.24,1.32,.3),.0095,1300)
-    c=[(-.06,.2,0,.0,.3,0,.115,.1,.05,.85,p),(0,.3,0,.12,.47,0,.1,.105,.05,.85,v),(.13,.5,-.08,.13,.5,.08,.05,.05,.04,1.,v)]
-    c+=both([(-.05,.2,.07,.17,.26,.11,.075,.055,.04,1.,p),(.17,.26,.11,.05,.08,.1,.05,.042,.02,1.,bt),(.05,.045,.1,.15,.035,.105,.04,.034,.03,1.,bt)])
-    c+=[(.13,.5,-.12,.27,.37,-.16,.046,.038,.03,1.,w),(.27,.37,-.16,.37,.2,-.1,.036,.028,.02,1.,w),(.37,.2,-.1,.39,.17,-.09,.026,.022,.01,1.,sk),(.13,.5,.12,.2,.34,.19,.046,.038,.03,1.,w),(.2,.34,.19,.21,.3,.13,.034,.028,.02,1.,w)]
-    return parts(name,c+headc(.17,.57,.92),(-.24,-.02,-.3),(.5,.96,.3),.0095,1200)
-put('camel',camel);put('loadA',loadA);put('loadB',loadB);put('tazy',tazy);put('sheep',sheep);put('rider',lambda:rider('rider',0));put('girl',lambda:rider('girl',1));put('kid',lambda:kid('kid',0));put('asyq',lambda:kid('asyq',1))
+        x,y,z=P.T;w=np.clip((y-.3)/.08,0,1)*np.clip((.47-x)/.05,0,1);return w*.011*(np.sin(x*44+np.sin(y*31)*1.4)*np.sin(y*40+z*11)+np.sin(z*46+np.sin(x*27))*.6)
+    m=parts('sheep',c,(-.66,-.02,-.3),(.76,.88,.3),.0085,2100,bump)
+    return balls(m,eyes(.578,.732,.047,.0155,hexc('#c79a3e')))
+put('camel',camel);put('loadA',loadA);put('loadB',loadB);put('tazy',tazy);put('sheep',sheep)
 if __name__=='__main__' and not want:
     head=[];body=b''
     for name,v,n,c,q in R:
         lo,hi=v.min(0),v.max(0);p=np.round((v-lo)/(hi-lo)*65535).astype('<u2');sr=np.where(c[:,:3]<.0031308,c[:,:3]*12.92,1.055*np.clip(c[:,:3],1e-6,1)**(1/2.4)-.055)
         cc=np.concatenate([np.round(np.clip(sr,0,1)*255),np.round(np.clip(c[:,3:],0,1)*255)],1).astype('u1');nn=np.round(n*127).astype('i1')
+        p=np.concatenate([p[:1],np.diff(p.astype(np.int64),axis=0).astype('<u2')]);f=q.reshape(-1).astype(np.int64);q=np.concatenate([f[:1],np.diff(f)]).astype('<u2').reshape(-1,3)     # разности сжимаются лучше
         head.append([name,len(v),len(q)*3,[round(float(a),4) for a in lo],[round(float(a),4) for a in hi]]);body+=p.tobytes()+q.astype('<u2').tobytes()+cc.tobytes()+nn.tobytes();body+=b'\0'*(-len(body)%4)
-    h=json.dumps(head,separators=(',',':')).encode();h+=b' '*(-len(h)%4);open(OUT,'wb').write(struct.pack('<I',len(h))+h+body);print('KB',os.path.getsize(OUT)//1024,round(time.time()-t0,1))
-if os.environ.get('LIFE_TMP'):np.save(os.path.join(os.environ['LIFE_TMP'],'life.npy'),np.array(R,dtype=object),allow_pickle=True)   # для просмотра
+    h=json.dumps(head,separators=(',',':')).encode();h+=b' '*(-len(h)%4);open(OUT,'wb').write(gzip.compress(struct.pack('<I',len(h))+h+body,9,mtime=0));print('KB',os.path.getsize(OUT)//1024,round(time.time()-t0,1))
+np.save(os.path.join(os.environ.get('LIFE_TMP','/tmp'),'life.npy'),np.array(R,dtype=object),allow_pickle=True)
