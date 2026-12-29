@@ -19,7 +19,7 @@ A yurt is usually shown as a symbol. This site shows it as a mechanism: a house 
 - **Change the season.** The ornament button at the top switches between spring with tulips, bright summer with the sun in the sky, golden autumn with cranes, leaves and tumbleweed, and snowy winter.
 - **Make your own pattern.** The same panel offers two colours and four ornaments, and saves the finished yurt as a picture.
 - **Meet the caravan.** Camels bring the dismantled yurt. They walk only while you scroll.
-- **Turn the sound on.** The speaker button adds wind, larks, sheep, children laughing, a quiet dombyra by the swing, tea on the boil, the creak of the swing, crickets and a fire. All of it is synthesised in the browser.
+- **Turn the sound on.** The speaker button adds wind, larks, sheep, children laughing, a separate sound for each stage of the yurt, a quiet dombyra by the swing, tea on the boil, the creak of the swing, crickets and a fire. All of it is synthesised in the browser.
 - **Scroll back up.** Everything comes apart in reverse order.
 
 | | |
